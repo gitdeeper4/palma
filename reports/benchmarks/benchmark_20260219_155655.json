@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-02-19T15:56:55.433074",
+  "n_iterations": 100,
+  "metrics": {
+    "rmse": 0.04555578384582482,
+    "mae": 0.037443270671752016,
+    "r2": 0.9605057490754743,
+    "accuracy": 0.93,
+    "detection_rate": 0.896551724137931,
+    "false_alert_rate": 0.056338028169014086,
+    "mean_lead_time": 23.812970852519882,
+    "max_lead_time": 112.05856572230002,
+    "min_lead_time": 1.142812442104962,
+    "confusion_matrix": {
+      "tp": 26,
+      "tn": 67,
+      "fp": 4,
+      "fn": 3
+    }
+  },
+  "comparison": {
+    "accuracy": {
+      "target": 0.931,
+      "achieved": 0.93,
+      "difference": -0.0010000000000000009,
+      "percent_difference": -0.10741138560687441,
+      "meets_target": false
+    },
+    "rmse": {
+      "target": 0.098,
+      "achieved": 0.04555578384582482,
+      "difference": -0.05244421615417518,
+      "percent_difference": -53.51450627977059,
+      "meets_target": false
+    },
+    "detection_rate": {
+      "target": 0.972,
+      "achieved": 0.896551724137931,
+      "difference": -0.07544827586206893,
+      "percent_difference": -7.7621682985667615,
+      "meets_target": false
+    },
+    "false_alert_rate": {
+      "target": 0.028,
+      "achieved": 0.056338028169014086,
+      "difference": 0.028338028169014085,
+      "percent_difference": 101.2072434607646,
+      "meets_target": true
+    },
+    "mean_lead_time": {
+      "target": 52,
+      "achieved": 23.812970852519882,
+      "difference": -28.187029147480118,
+      "percent_difference": -54.20582528361562,
+      "meets_target": false
+    }
+  },
+  "target_metrics": {
+    "accuracy": 0.931,
+    "rmse": 0.098,
+    "detection_rate": 0.972,
+    "false_alert_rate": 0.028,
+    "mean_lead_time": 52
+  }
+}

@@ -1,0 +1,30 @@
+============================================================
+PALMA WEEKLY
+============================================================
+
+Site: al_ahsa
+Date: Unknown
+Generated: 2026-02-19T15:56:50.076502
+
+SUMMARY:
+  mean_ohi: 0.495
+  min_ohi: 0.203
+  max_ohi: 0.731
+  trend: stable
+  status: GOOD
+
+PARAMETER MEANS:
+  ARVC: 0.727
+  PTSI: 0.53
+  SSSP: 0.848
+  CMBF: 0.474
+  SVRI: 0.479
+  WEPR: 0.363
+  BST: 0.178
+
+RECOMMENDATIONS:
+  • Review weekly trends
+  • Schedule maintenance if needed
+  • Prepare monthly summary
+
+============================================================

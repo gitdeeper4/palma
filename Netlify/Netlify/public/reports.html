@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PALMA Reports - Daily monitoring reports for oasis health systems.">
+    <meta name="keywords" content="PALMA, Reports, Oasis Monitoring, Daily Reports">
+    <meta name="author" content="Samir Baladi">
+    <title>🌴 PALMA — Reports</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --oasis-deep:    #0d2b1a;
+            --oasis-forest:  #1a4d2e;
+            --oasis-palm:    #2d7a4f;
+            --oasis-leaf:    #4aab6d;
+            --oasis-sand:    #c8a96e;
+            --oasis-gold:    #e8b84b;
+            --oasis-sky:     #7ec8c8;
+            --oasis-water:   #2a7a8c;
+            --oasis-light:   #f5f1e8;
+            --text-dark:     #1a2e1c;
+            --text-light:    #f5f1e8;
+            --shadow:        rgba(0,0,0,0.15);
+            --alert-excellent: #27ae60;
+            --alert-good:      #f0c419;
+            --alert-moderate:  #e67e22;
+            --alert-critical:  #e74c3c;
+            --alert-collapse:  #1a1a1a;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--oasis-light);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--oasis-deep) 0%, var(--oasis-forest) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+            border-bottom: 2px solid var(--oasis-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--oasis-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.03em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--oasis-gold); }
+
+        .nav-links a.active {
+            color: var(--oasis-gold);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--oasis-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background:
+                radial-gradient(ellipse at 15% 85%, rgba(45,122,79,0.45) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(42,122,140,0.3) 0%, transparent 55%),
+                linear-gradient(160deg, var(--oasis-deep) 0%, #0f3d25 45%, #1a5c3a 75%, #0d3a2a 100%);
+            color: var(--text-light);
+            padding: 130px 2rem 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            width: 820px; height: 820px;
+            border-radius: 50%;
+            border: 1px solid rgba(232,184,75,0.07);
+            animation: pulse-ring 7s ease-in-out infinite;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            width: 560px; height: 560px;
+            border-radius: 50%;
+            border: 1px solid rgba(74,171,109,0.09);
+            animation: pulse-ring 7s ease-in-out infinite 2.5s;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: translate(-50%,-50%) scale(1);    opacity: 0.4; }
+            50%       { transform: translate(-50%,-50%) scale(1.06); opacity: 1;   }
+        }
+
+        .page-header-wave {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 80px;
+            background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80'><path fill='%23f5f1e8' d='M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z'/></svg>") no-repeat bottom;
+            background-size: cover;
+        }
+
+        .page-header-content {
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            color: var(--oasis-gold);
+            text-shadow: 0 0 50px rgba(232,184,75,0.25);
+        }
+
+        .page-header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            opacity: 0.88;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #cde8d8;
+        }
+
+        /* Reports Section */
+        .reports-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 5%;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--oasis-palm);
+            background: transparent;
+            color: var(--oasis-palm);
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background: var(--oasis-palm);
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: var(--oasis-palm);
+            color: white;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 30px;
+            padding: 5px 5px 5px 20px;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 10px 0;
+            width: 250px;
+            font-size: 0.9rem;
+        }
+
+        .search-box button {
+            background: var(--oasis-palm);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .search-box button:hover {
+            background: var(--oasis-forest);
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .report-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 3px solid var(--oasis-palm);
+        }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(45,122,79,0.15);
+        }
+
+        .report-header {
+            background: linear-gradient(135deg, var(--oasis-forest), var(--oasis-palm));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .report-site {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .report-date {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .report-body {
+            padding: 20px;
+        }
+
+        .report-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .ohi-value {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .status-EXCELLENT { background: var(--alert-excellent); color: white; }
+        .status-GOOD { background: var(--alert-good); color: var(--text-dark); }
+        .status-MODERATE { background: var(--alert-moderate); color: white; }
+        .status-CRITICAL { background: var(--alert-critical); color: white; }
+        .status-COLLAPSE { background: var(--alert-collapse); color: white; }
+
+        .report-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            font-size: 0.7rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .meta-value {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn {
+            background: var(--oasis-palm);
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: var(--oasis-forest);
+        }
+
+        .download-btn {
+            background: rgba(45,122,79,0.1);
+            color: var(--oasis-palm);
+        }
+
+        .download-btn:hover {
+            background: rgba(45,122,79,0.2);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--oasis-palm);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--oasis-palm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--oasis-palm);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--oasis-deep);
+            color: rgba(255,255,255,0.72);
+            padding: 60px 2rem 30px;
+            border-top: 3px solid var(--oasis-gold);
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--oasis-gold);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p { font-size: 0.9rem; line-height: 1.8; }
+
+        .footer-section ul { list-style: none; }
+
+        .footer-section ul li { margin-bottom: 0.5rem; }
+
+        .footer-section ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover { color: var(--oasis-gold); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .footer-bottom a { color: var(--oasis-gold); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--oasis-deep);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links.active { display: flex; }
+            .nav-links li { padding: 0.7rem 2rem; }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+      <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🌴 PALMA</a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#parameters">Parameters</a></li>
+                <li><a href="#ohi">OHI Levels</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="/dashboard">Live Dashboard</a></li>
+                <li><a href="/documentation" >Documentation</a></li>
+                <li><a href="/reports" >Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>📊 PALMA Reports</h1>
+            <p>Daily monitoring reports for all oasis systems</p>
+        </div>
+        <div class="page-header-wave"></div>
+    </section>
+
+    <!-- Reports Section -->
+    <div class="reports-section">
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <button class="filter-btn active" onclick="filterReports('all')">All Sites</button>
+                <button class="filter-btn" onclick="filterReports('draa_valley')">Draa Valley</button>
+                <button class="filter-btn" onclick="filterReports('al_ahsa')">Al-Ahsa</button>
+                <button class="filter-btn" onclick="filterReports('tafilalet')">Tafilalet</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search reports..." onkeyup="searchReports()">
+                <button onclick="searchReports()"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+
+        <!-- Reports Grid -->
+        <div class="reports-grid" id="reportsGrid">
+            <!-- Reports will be inserted here by JavaScript -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <button class="page-btn active">1</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>🌴 PALMA</h3>
+                <p>Phyto-Aquifer Long-Wave Microclimate Analysis — Open-source oasis health monitoring for a drying world.</p>
+                <p style="margin-top:1rem; font-size:0.82rem; color:rgba(255,255,255,0.4);">Version 1.2.0 · MIT License · DOI: 10.14293/PALMA.2026.001</p>
+                <p style="font-size:0.82rem; color:rgba(255,255,255,0.4);">ORCID: 0009-0003-8903-0029</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#parameters">Parameters</a></li>
+                    <li><a href="#ohi">OHI Levels</a></li>
+                    <li><a href="#case-studies">Case Studies</a></li>
+                    <li><a href="#publications">Publications</a></li>
+            <li><a href="/dashboard">Live Dashboard</a></li>
+            <li><a href
+               <li><a href="/reports" >Generated Reports</a></li>
+            <li><a href="/documentation"> Documentation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Code Repositories</h3>
+                <ul>
+                    <li><a href="https://gitlab.com/gitdeeper4/palma">GitLab</a></li>
+                    <li><a href="https://github.com/gitdeeper4/palma">GitHub (mirror)</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper4/palma">Codeberg</a></li>
+                       <li><a href="https://bitbucket.org/gitdeeper7/palma" >Bitbucket</a></li>
+                    <li><a href="https://pypi.org/project/palma-oasis/">PyPI Package</a></li>
+                    <li><a href="https://huggingface.co/spaces/gitdeeper4/palma" >Hugging Face Space</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://doi.org/10.14293/PALMA.2026.001">Research Paper (DOI)</a></li>
+                    <li><a href="https://doi.org/10.5281/zenodo.palma.2026">Zenodo Dataset</a></li>
+                    <li><a href="https://osf.io/palma/">OSF Repository</a></li>
+
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright © PALMA 🌴 2026 | All rights reserved</p>
+            
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Report data from the provided files
+        const reports = [
+            {
+                site: 'al_ahsa',
+                siteName: 'Al-Ahsa Oasis',
+                date: '2026-02-19',
+                ohi: 0.391,
+                status: 'CRITICAL',
+                leadTime: 63.0,
+                temperature: 39.3,
+                humidity: 30.3,
+                alerts: { active: 0, critical: 1, moderate: 0 },
+                file: 'al_ahsa_2026-02-19.md'
+            },
+            {
+                site: 'draa_valley',
+                siteName: 'Draa Valley',
+                date: '2026-02-19',
+                ohi: 0.598,
+                status: 'CRITICAL',
+                leadTime: 32.3,
+                temperature: 37.9,
+                humidity: 53.2,
+                alerts: { active: 0, critical: 0, moderate: 0 },
+                file: 'draa_valley_2026-02-19.md'
+            },
+            {
+                site: 'tafilalet',
+                siteName: 'Tafilalet',
+                date: '2026-02-19',
+                ohi: 0.24,
+                status: 'EXCELLENT',
+                leadTime: 54.1,
+                temperature: 30.8,
+                humidity: 56.6,
+                alerts: { active: 2, critical: 0, moderate: 1 },
+                file: 'tafilalet_2026-02-19.md'
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentPage = 1;
+        const reportsPerPage = 6;
+
+        function displayReports() {
+            const grid = document.getElementById('reportsGrid');
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filteredReports = reports;
+            
+            // Apply site filter
+            if (currentFilter !== 'all') {
+                filteredReports = filteredReports.filter(r => r.site === currentFilter);
+            }
+            
+            // Apply search filter
+            if (searchTerm) {
+                filteredReports = filteredReports.filter(r => 
+                    r.siteName.toLowerCase().includes(searchTerm) ||
+                    r.site.toLowerCase().includes(searchTerm) ||
+                    r.date.includes(searchTerm)
+                );
+            }
+            
+            // Calculate pagination
+            const start = (currentPage - 1) * reportsPerPage;
+            const paginatedReports = filteredReports.slice(start, start + reportsPerPage);
+            const totalPages = Math.ceil(filteredReports.length / reportsPerPage);
+            
+            // Generate HTML
+            grid.innerHTML = paginatedReports.map(report => {
+                const statusClass = `status-${report.status}`;
+                return `
+                    <div class="report-card">
+                        <div class="report-header">
+                            <span class="report-site"><i class="fas fa-tree"></i> ${report.siteName}</span>
+                            <span class="report-date">${report.date}</span>
+                        </div>
+                        <div class="report-body">
+                            <div class="report-summary">
+                                <span class="ohi-value" style="color: ${getStatusColor(report.status)};">${report.ohi}</span>
+                                <span class="status-badge ${statusClass}">${report.status}</span>
+                            </div>
+                            <div class="report-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Lead Time</span>
+                                    <span class="meta-value">${report.leadTime} days</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Temperature</span>
+                                    <span class="meta-value">${report.temperature}°C</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Humidity</span>
+                                    <span class="meta-value">${report.humidity}%</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Critical Alerts</span>
+                                    <span class="meta-value" style="color: ${report.alerts.critical > 0 ? '#e74c3c' : '#27ae60'};">${report.alerts.critical}</span>
+                                </div>
+                            </div>
+                            <div class="report-actions">
+                                <button class="action-btn view-btn" onclick="viewReport('${report.file}')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="action-btn download-btn" onclick="downloadReport('${report.file}')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Update pagination
+            updatePagination(totalPages);
+        }
+
+        function getStatusColor(status) {
+            switch(status) {
+                case 'EXCELLENT': return '#27ae60';
+                case 'GOOD': return '#f0c419';
+                case 'MODERATE': return '#e67e22';
+                case 'CRITICAL': return '#e74c3c';
+                case 'COLLAPSE': return '#1a1a1a';
+                default: return '#2d7a4f';
+            }
+        }
+
+        function filterReports(site) {
+            currentFilter = site;
+            currentPage = 1;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            displayReports();
+        }
+
+        function searchReports() {
+            currentPage = 1;
+            displayReports();
+        }
+
+        function updatePagination(totalPages) {
+            const pagination = document.getElementById('pagination');
+            let html = '';
+            
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            displayReports();
+        }
+
+        function viewReport(filename) {
+            // In a real implementation, this would open the report file
+            window.open(`/reports/${filename}`, '_blank');
+        }
+
+        function downloadReport(filename) {
+            // In a real implementation, this would download the report file
+            const link = document.createElement('a');
+            link.href = `/reports/${filename}`;
+            link.download = filename;
+            link.click();
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', displayReports);
+    </script>
+</body>
+</html>

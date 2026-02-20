@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-02-19T16:28:32.585164",
+  "n_iterations": 100,
+  "metrics": {
+    "rmse": 0.051305964087469735,
+    "mae": 0.04149092272298129,
+    "r2": 0.9444604052396478,
+    "accuracy": 0.94,
+    "detection_rate": 0.9166666666666666,
+    "false_alert_rate": 0.05263157894736842,
+    "mean_lead_time": 22.33465591604254,
+    "max_lead_time": 46.65456669883742,
+    "min_lead_time": 2.3014859021119425,
+    "confusion_matrix": {
+      "tp": 22,
+      "tn": 72,
+      "fp": 4,
+      "fn": 2
+    }
+  },
+  "comparison": {
+    "accuracy": {
+      "target": 0.931,
+      "achieved": 0.94,
+      "difference": 0.008999999999999897,
+      "percent_difference": 0.9667024704618579,
+      "meets_target": true
+    },
+    "rmse": {
+      "target": 0.098,
+      "achieved": 0.051305964087469735,
+      "difference": -0.04669403591253027,
+      "percent_difference": -47.64697542094925,
+      "meets_target": false
+    },
+    "detection_rate": {
+      "target": 0.972,
+      "achieved": 0.9166666666666666,
+      "difference": -0.055333333333333345,
+      "percent_difference": -5.692729766803843,
+      "meets_target": false
+    },
+    "false_alert_rate": {
+      "target": 0.028,
+      "achieved": 0.05263157894736842,
+      "difference": 0.024631578947368418,
+      "percent_difference": 87.96992481203006,
+      "meets_target": true
+    },
+    "mean_lead_time": {
+      "target": 52,
+      "achieved": 22.33465591604254,
+      "difference": -29.66534408395746,
+      "percent_difference": -57.048738622995124,
+      "meets_target": false
+    }
+  },
+  "target_metrics": {
+    "accuracy": 0.931,
+    "rmse": 0.098,
+    "detection_rate": 0.972,
+    "false_alert_rate": 0.028,
+    "mean_lead_time": 52
+  }
+}

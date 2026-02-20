@@ -1,0 +1,98 @@
+# Netlify configuration for PALMA dashboard
+
+[build]
+  publish = "dashboard"
+  command = "echo 'Static dashboard deployment'"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+
+# Redirects
+[[redirects]]
+  from = "/api/*"
+  to = "https://palma-api.onrender.com/:splat"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/docs/*"
+  to = "https://palma-oasis.readthedocs.io/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/paper"
+  to = "https://doi.org/10.14293/PALMA.2026.001"
+  status = 301
+
+[[redirects]]
+  from = "/github"
+  to = "https://github.com/gitdeeper4/palma"
+  status = 301
+
+[[redirects]]
+  from = "/gitlab"
+  to = "https://gitlab.com/gitdeeper4/palma"
+  status = 301
+
+[[redirects]]
+  from = "/pypi"
+  to = "https://pypi.org/project/palma-oasis"
+  status = 301
+
+[[redirects]]
+  from = "/huggingface"
+  to = "https://huggingface.co/spaces/gitdeeper4/palma"
+  status = 301
+
+[[redirects]]
+  from = "/zenodo"
+  to = "https://doi.org/10.5281/zenodo.palma.2026"
+  status = 301
+
+# Headers for security and caching
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Splits for A/B testing (optional)
+[[splits]]
+  path = "/*"
+  percentage = 50
+
+[[splits]]
+  path = "/*"
+  percentage = 50
+
+# Edge handlers (optional)
+[[edge_handlers]]
+  path = "/*"
+  handler = "geolocation.js"
+
+# Plugin configuration
+[[plugins]]
+  package = "@netlify/plugin-sitemap"
+
+[[plugins]]
+  package = "netlify-plugin-minify-html"
+
+[[plugins]]
+  package = "netlify-plugin-subfont"
+
+# Environment variables (set in Netlify UI)
+# API_URL = "https://palma-api.onrender.com"
+# SITE_TITLE = "PALMA Oasis Monitor"
+# SITE_DESCRIPTION = "Real-time oasis health monitoring system"

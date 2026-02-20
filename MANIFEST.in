@@ -1,0 +1,37 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include CONTRIBUTING.md
+include AUTHORS.md
+include CITATION.cff
+include pyproject.toml
+include setup.cfg
+include requirements.txt
+include requirements-dev.txt
+include MANIFEST.in
+
+recursive-include palma *.py
+recursive-include config *.yaml
+recursive-include dashboard/assets *
+recursive-include docs *
+recursive-include tests *.py
+recursive-include scripts *.py
+recursive-include notebooks *.ipynb
+recursive-include database *.sql
+recursive-include pipeline *.py
+recursive-include deployment *.yml *.yaml
+
+prune docs/_build
+prune .git
+prune .github
+prune .vscode
+prune .idea
+prune __pycache__
+prune *.egg-info
+prune dist
+prune build
+prune .pytest_cache
+prune .mypy_cache
+prune .ruff_cache
+prune htmlcov
+prune coverage_html

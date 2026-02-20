@@ -1,0 +1,54 @@
+{
+  "piezometer": {
+    "required_columns": [
+      "datetime",
+      "water_level_m"
+    ],
+    "optional_columns": [
+      "temperature_c",
+      "conductivity_us_cm"
+    ],
+    "frequency": "15 min",
+    "units": {
+      "water_level_m": "meters",
+      "temperature_c": "\u00b0C"
+    }
+  },
+  "soil_ec": {
+    "required_columns": [
+      "datetime",
+      "depth_cm",
+      "ec_ds_m"
+    ],
+    "optional_columns": [
+      "vwc_m3_m3",
+      "temperature_c"
+    ],
+    "frequency": "hourly",
+    "units": {
+      "ec_ds_m": "dS/m",
+      "depth_cm": "cm"
+    }
+  },
+  "thermal": {
+    "required_columns": [
+      "datetime",
+      "height_m",
+      "temperature_c"
+    ],
+    "frequency": "hourly",
+    "units": {
+      "temperature_c": "\u00b0C",
+      "height_m": "meters"
+    }
+  },
+  "biodiversity": {
+    "required_columns": [
+      "year",
+      "species",
+      "abundance"
+    ],
+    "frequency": "annual",
+    "format": "long format"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "doi": "10.5281/zenodo.palma.2026",
+  "version": "1.0.0",
+  "title": "PALMA Oasis Monitoring Dataset",
+  "description": "Multi-parameter oasis monitoring data from 31 sites",
+  "creators": [
+    {
+      "name": "Baladi, Samir",
+      "affiliation": "Ronin Institute"
+    },
+    {
+      "name": "Nassar, Leila",
+      "affiliation": "Desert Ecology Research Center"
+    },
+    {
+      "name": "Al-Rashidi, Tariq",
+      "affiliation": "Arabian Peninsula Environmental Sciences Institute"
+    },
+    {
+      "name": "Oufkir, Amina",
+      "affiliation": "Moroccan Royal Institute for Desert Studies"
+    },
+    {
+      "name": "Hamdan, Youssef",
+      "affiliation": "MENA Sustainable Agriculture Center"
+    }
+  ],
+  "keywords": [
+    "oasis",
+    "hydrology",
+    "salinity",
+    "biodiversity",
+    "remote sensing"
+  ],
+  "license": "CC-BY-4.0",
+  "upload_date": "2026-02-19T15:37:53.607368",
+  "temporal_coverage": {
+    "start": "1998-01-01",
+    "end": "2026-12-31"
+  },
+  "spatial_coverage": {
+    "sites": 31,
+    "continents": [
+      "Africa",
+      "Asia",
+      "South America"
+    ]
+  },
+  "formats": [
+    "CSV",
+    "JSON",
+    "NetCDF",
+    "GeoTIFF"
+  ],
+  "size_gb": 4.2
+}

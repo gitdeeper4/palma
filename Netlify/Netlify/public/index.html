@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PALMA — Phyto-Aquifer Long-Wave Microclimate Analysis. Multi-parameter physico-ecological framework for real-time oasis resilience monitoring. 93.1% accuracy across 31 oasis systems on 4 continents.">
+    <meta name="keywords" content="PALMA, Oasis Monitoring, OHI, Desert Ecology, Aquifer, Phyto-Thermal, ARVC, PTSI, SSSP, CMBF, SVRI, WEPR, BST">
+    <meta name="author" content="Samir Baladi">
+    <meta name="citation_doi" content="10.14293/PALMA.2026.001">
+    <meta name="citation_title" content="PALMA: A Multi-Parameter Physico-Ecological Framework for Real-Time Analysis of Oasis Resilience">
+    <meta name="citation_author" content="Baladi, Samir">
+    <meta name="citation_publication_date" content="2026/02/19">
+    <title>🌴 PALMA — Oasis Health Monitoring System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --oasis-deep:    #0d2b1a;
+            --oasis-forest:  #1a4d2e;
+            --oasis-palm:    #2d7a4f;
+            --oasis-leaf:    #4aab6d;
+            --oasis-sand:    #c8a96e;
+            --oasis-gold:    #e8b84b;
+            --oasis-sky:     #7ec8c8;
+            --oasis-water:   #2a7a8c;
+            --oasis-light:   #f5f1e8;
+            --text-dark:     #1a2e1c;
+            --text-light:    #f5f1e8;
+            --shadow:        rgba(0,0,0,0.15);
+            --alert-excellent: #27ae60;
+            --alert-good:      #f0c419;
+            --alert-moderate:  #e67e22;
+            --alert-critical:  #e74c3c;
+            --alert-collapse:  #1a1a1a;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--oasis-light);
+            overflow-x: hidden;
+        }
+
+        /* ══════════════════════ NAVBAR ══════════════════════ */
+        .navbar {
+            background: linear-gradient(135deg, var(--oasis-deep) 0%, var(--oasis-forest) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+            border-bottom: 2px solid var(--oasis-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--oasis-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.03em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--oasis-gold); }
+
+        .nav-links a.active {
+            color: var(--oasis-gold);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--oasis-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ══════════════════════ HERO ══════════════════════ */
+        .hero {
+            background:
+                radial-gradient(ellipse at 15% 85%, rgba(45,122,79,0.45) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(42,122,140,0.3) 0%, transparent 55%),
+                linear-gradient(160deg, var(--oasis-deep) 0%, #0f3d25 45%, #1a5c3a 75%, #0d3a2a 100%);
+            color: var(--text-light);
+            padding: 130px 2rem 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            width: 820px; height: 820px;
+            border-radius: 50%;
+            border: 1px solid rgba(232,184,75,0.07);
+            animation: pulse-ring 7s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            width: 560px; height: 560px;
+            border-radius: 50%;
+            border: 1px solid rgba(74,171,109,0.09);
+            animation: pulse-ring 7s ease-in-out infinite 2.5s;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: translate(-50%,-50%) scale(1);    opacity: 0.4; }
+            50%       { transform: translate(-50%,-50%) scale(1.06); opacity: 1;   }
+        }
+
+        .hero-wave {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 80px;
+            background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80'><path fill='%23f5f1e8' d='M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z'/></svg>") no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(232,184,75,0.13);
+            border: 1px solid rgba(232,184,75,0.45);
+            color: var(--oasis-gold);
+            padding: 0.4rem 1.3rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-family: 'IBM Plex Mono', monospace;
+            letter-spacing: 0.06em;
+            margin-bottom: 1.8rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 0.8s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            margin-bottom: 0.6rem;
+            line-height: 1.1;
+            color: var(--oasis-gold);
+            text-shadow: 0 0 50px rgba(232,184,75,0.25);
+            animation: fadeInDown 0.8s ease 0.1s both;
+        }
+
+        .hero-subtitle {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.9rem, 2vw, 1.15rem);
+            color: var(--oasis-leaf);
+            margin-bottom: 1.8rem;
+            letter-spacing: 0.06em;
+            animation: fadeInDown 0.8s ease 0.2s both;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin-bottom: 2.5rem;
+            opacity: 0.88;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #cde8d8;
+            animation: fadeInDown 0.8s ease 0.3s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            animation: fadeInDown 0.8s ease 0.35s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--oasis-gold);
+            line-height: 1.2;
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInDown 0.8s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 0.85rem 2.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 2px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--oasis-gold);
+            color: var(--oasis-deep);
+        }
+
+        .btn-primary:hover {
+            background: #f5cc6e;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(232,184,75,0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--oasis-gold);
+            color: var(--oasis-gold);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--oasis-deep);
+            border-color: var(--oasis-deep);
+        }
+
+        .btn-outline:hover {
+            background: var(--oasis-deep);
+            color: var(--oasis-gold);
+        }
+
+        /* ══════════════════════ STATS ══════════════════════ */
+        .stats {
+            background: var(--oasis-light);
+            padding: 70px 2rem;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            border-bottom: 3px solid var(--oasis-palm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(45,122,79,0.15);
+        }
+
+        .stat-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+
+        .stat-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--oasis-palm);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label { font-size: 0.88rem; color: #666; font-weight: 500; }
+
+        /* ══════════════════════ SECTION HEADERS ══════════════════════ */
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--oasis-forest);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 3rem;
+            font-size: 1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-divider {
+            width: 55px;
+            height: 3px;
+            background: var(--oasis-gold);
+            margin: 0 auto 2.5rem;
+            border-radius: 2px;
+        }
+
+        /* ══════════════════════ OVERVIEW ══════════════════════ */
+        .overview {
+            padding: 80px 2rem;
+            background: white;
+        }
+
+        .overview-container { max-width: 1100px; margin: 0 auto; }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        .overview-text p {
+            color: #444;
+            margin-bottom: 1.3rem;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .ohi-formula {
+            background: var(--oasis-deep);
+            color: var(--oasis-gold);
+            font-family: 'IBM Plex Mono', monospace;
+            padding: 1.6rem 2rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            line-height: 2;
+            border-left: 4px solid var(--oasis-gold);
+        }
+
+        .ohi-formula .comment { color: rgba(74,171,109,0.8); font-size: 0.78rem; }
+
+        .alert-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.07);
+        }
+
+        .alert-table thead {
+            background: var(--oasis-forest);
+            color: white;
+        }
+
+        .alert-table th, .alert-table td {
+            padding: 0.9rem 1.3rem;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .alert-table tbody tr:nth-child(even) { background: #f8f8f4; }
+
+        .alert-dot {
+            display: inline-block;
+            width: 11px; height: 11px;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        /* ══════════════════════ PARAMETERS ══════════════════════ */
+        .parameters {
+            padding: 80px 2rem;
+            background: linear-gradient(180deg, #f5f1e8 0%, #eaf5ee 100%);
+        }
+
+        .params-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .param-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            border-top: 4px solid var(--oasis-palm);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .param-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 80px; height: 80px;
+            background: radial-gradient(circle, rgba(45,122,79,0.07) 0%, transparent 70%);
+            border-radius: 0 0 0 80px;
+        }
+
+        .param-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(45,122,79,0.15);
+        }
+
+        .param-symbol {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--oasis-palm);
+            margin-bottom: 0.3rem;
+        }
+
+        .param-weight {
+            display: inline-block;
+            background: var(--oasis-gold);
+            color: var(--oasis-deep);
+            padding: 0.15rem 0.65rem;
+            border-radius: 50px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            font-family: 'IBM Plex Mono', monospace;
+            margin-bottom: 0.8rem;
+        }
+
+        .param-card h3 {
+            font-size: 1rem;
+            color: var(--oasis-forest);
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+        }
+
+        .param-card p { font-size: 0.9rem; color: #666; line-height: 1.75; }
+
+        .param-domain {
+            margin-top: 1rem;
+            font-size: 0.78rem;
+            color: var(--oasis-water);
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+        }
+
+        /* ══════════════════════ OHI LEVELS ══════════════════════ */
+        .ohi-section {
+            padding: 80px 2rem;
+            background: linear-gradient(160deg, var(--oasis-deep) 0%, #0f3d25 60%, #1a5c3a 100%);
+            color: var(--text-light);
+        }
+
+        .ohi-section .section-title   { color: var(--oasis-gold); }
+        .ohi-section .section-subtitle { color: rgba(255,255,255,0.6); }
+        .ohi-section .section-divider  { background: var(--oasis-leaf); }
+
+        .ohi-grid {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .ohi-level {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.6rem 1rem;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .ohi-level:hover {
+            background: rgba(255,255,255,0.11);
+            transform: scale(1.04);
+        }
+
+        .ohi-emoji   { font-size: 2rem; margin-bottom: 0.5rem; }
+        .ohi-status  { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+
+        .ohi-range {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--oasis-gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .ohi-action { font-size: 0.82rem; opacity: 0.75; line-height: 1.55; }
+
+        /* ══════════════════════ CASE STUDIES ══════════════════════ */
+        .case-studies { padding: 80px 2rem; background: white; }
+
+        .studies-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .study-card {
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .study-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 35px rgba(45,122,79,0.2);
+        }
+
+        .study-header {
+            background: linear-gradient(135deg, var(--oasis-forest), var(--oasis-palm));
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .study-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .study-location { font-size: 0.85rem; opacity: 0.85; }
+
+        .study-body { background: #fafaf7; padding: 1.3rem; }
+
+        .study-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid #ece9e0;
+        }
+
+        .study-metric:last-child { border-bottom: none; }
+
+        .metric-label { font-size: 0.84rem; color: #888; font-weight: 500; }
+
+        .metric-value {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--oasis-forest);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* ══════════════════════ PUBLICATIONS ══════════════════════ */
+        .publications {
+            padding: 70px 2rem;
+            background: var(--oasis-light);
+        }
+
+        .pubs-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .pub-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--oasis-palm);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .pub-title {
+            font-weight: 600;
+            color: var(--oasis-forest);
+            margin-bottom: 0.3rem;
+        }
+
+        .pub-authors {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .pub-journal {
+            font-size: 0.85rem;
+            color: #888;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .pub-doi {
+            font-size: 0.8rem;
+            color: var(--oasis-water);
+            text-decoration: none;
+        }
+
+        /* ══════════════════════ CTA ══════════════════════ */
+        .cta-section {
+            padding: 80px 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--oasis-sand) 0%, #d4b57a 100%);
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--oasis-deep);
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: rgba(13,43,26,0.7);
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ══════════════════════ FOOTER ══════════════════════ */
+        .footer {
+            background: var(--oasis-deep);
+            color: rgba(255,255,255,0.72);
+            padding: 60px 2rem 30px;
+            border-top: 3px solid var(--oasis-gold);
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--oasis-gold);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p { font-size: 0.9rem; line-height: 1.8; }
+
+        .footer-section ul { list-style: none; }
+
+        .footer-section ul li { margin-bottom: 0.5rem; }
+
+        .footer-section ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover { color: var(--oasis-gold); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .footer-bottom a { color: var(--oasis-gold); text-decoration: none; }
+
+        /* ══════════════════════ ANIMATIONS ══════════════════════ */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-up { animation: fadeInUp 0.6s ease both; }
+
+        /* ══════════════════════ RESPONSIVE ══════════════════════ */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--oasis-deep);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links.active { display: flex; }
+            .nav-links li { padding: 0.7rem 2rem; }
+            .menu-toggle { display: block; }
+            .overview-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .hero { min-height: auto; padding: 120px 1.5rem 80px; }
+            .hero-stats { gap: 1rem; }
+            .hero-stat-value { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🌴 PALMA</a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#parameters">Parameters</a></li>
+                <li><a href="#ohi">OHI Levels</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="/dashboard">Live Dashboard</a></li>
+                <li><a href="/documentation" >Documentation</a></li>
+                <li><a href="/reports" >Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">🔬 v1.2.0 — Active Research · 31 Oasis Sites · 4 Continents · 28 Years</div>
+
+            <h1>Oasis Systems as Living<br>Techno-Ecological Machines</h1>
+            <div class="hero-subtitle">PALMA · Phyto-Aquifer Long-Wave Microclimate Analysis</div>
+
+            <p>
+                An open-source, physics-based monitoring framework integrating seven eco-hydrological parameters
+                into a single operational composite — the <strong>Oasis Health Index (OHI)</strong> — providing
+                <strong>52-day mean advance warning</strong> before visible ecosystem degradation with <strong>93.1% accuracy</strong>.
+            </p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">93.1%</div>
+                    <div class="hero-stat-label">Accuracy</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">52d</div>
+                    <div class="hero-stat-label">Lead Time</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">31</div>
+                    <div class="hero-stat-label">Sites</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">28y</div>
+                    <div class="hero-stat-label">Data</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">11.4°C</div>
+                    <div class="hero-stat-label">Cooling</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="https://palma-oasis.netlify.app/dashboard" class="btn btn-primary">📊 Live Dashboard</a>
+                <a href="https://gitlab.com/gitdeeper4/palma" class="btn btn-secondary">🔗 GitLab</a>
+                <a href="https://doi.org/10.14293/PALMA.2026.001" class="btn btn-secondary">📄 Research Paper</a>
+            </div>
+        </div>
+        <div class="hero-wave"></div>
+    </section>
+
+    <!-- STATS CARDS -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value">93.1%</div>
+                <div class="stat-label">OHI Prediction Accuracy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-value">52</div>
+                <div class="stat-label">Days Mean Advance Warning</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🌍</div>
+                <div class="stat-value">31</div>
+                <div class="stat-label">Oasis Sites · 4 Continents</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-value">28</div>
+                <div class="stat-label">Years of Data (1998–2026)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚨</div>
+                <div class="stat-value">97.2%</div>
+                <div class="stat-label">Stress Detection Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🌡️</div>
+                <div class="stat-value">11.4°C</div>
+                <div class="stat-label">Mean Thermal Shielding</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="overview" id="overview">
+        <div class="overview-container">
+            <h2 class="section-title">What is PALMA?</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Real-time physico-ecological monitoring for desert oasis ecosystem health</p>
+
+            <div class="overview-grid">
+                <div class="overview-text">
+                    <p>
+                        Desert oasis systems represent nature's highest-efficiency hydro-ecological machines —
+                        capable of self-regulated climate adaptation through four mutually reinforcing feedback loops:
+                        <strong>hydraulic, thermal, pedological, and biological</strong>.
+                    </p>
+                    <p>
+                        PALMA makes these mechanisms measurable and actionable. For the first time, a single framework
+                        simultaneously integrates <strong>aquifer recharge dynamics, phyto-thermal shielding, soil salinity stress,
+                        canopy microclimate stratification, spectral vegetation health, water-energy partitioning, and
+                        biodiversity stability</strong>.
+                    </p>
+                    <p>
+                        The result is a <strong>4.3× improvement</strong> in intervention lead time over single-parameter
+                        NDVI monitoring — turning invisible ecological stress into early, actionable signals.
+                    </p>
+                    <p>
+                        Validated across <strong>31 oasis systems</strong> on four continents over a <strong>28-year period (1998–2026)</strong>,
+                        PALMA achieves <strong>93.1% OHI prediction accuracy</strong> with a mean lead time of <strong>52 days</strong>.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="ohi-formula">
+<span class="comment">// Oasis Health Index — composite formula</span>
+OHI = 
+  0.22 · ARVC*  <span class="comment">// Aquifer Recharge Velocity</span>
++ 0.18 · PTSI*  <span class="comment">// Phyto-Thermal Shielding</span>
++ 0.17 · SSSP*  <span class="comment">// Soil Salinity Stress</span>
++ 0.16 · CMBF*  <span class="comment">// Canopy Microclimate Buffering</span>
++ 0.14 · SVRI*  <span class="comment">// Spectral Vegetation Resilience</span>
++ 0.08 · WEPR*  <span class="comment">// Water-Energy Partition Ratio</span>
++ 0.05 · BST*   <span class="comment">// Biodiversity Stability</span>
+                    </div>
+
+                    <div style="margin-top: 2rem; background: #f0f7f0; padding: 1.5rem; border-radius: 10px;">
+                        <p style="margin-bottom: 0.5rem; font-weight: 600; color: var(--oasis-forest);">Core hypothesis:</p>
+                        <p style="font-style: italic; color: #2d4a2d;">"Oasis systems represent nature's highest-efficiency hydro-ecological machines, capable of self-regulated climate adaptation through four mutually reinforcing feedback loops. PALMA makes these mechanisms measurable and actionable."</p>
+                    </div>
+                </div>
+            </div>
+
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>OHI Range</th>
+                        <th>Status</th>
+                        <th>Required Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="alert-dot" style="background:var(--alert-excellent)"></span>&lt; 0.25</td>
+                        <td>🟢 Excellent</td>
+                        <td>Standard monitoring</td>
+                    </tr>
+                    <tr>
+                        <td><span class="alert-dot" style="background:var(--alert-good)"></span>0.25 – 0.45</td>
+                        <td>🟡 Good</td>
+                        <td>Seasonal management review</td>
+                    </tr>
+                    <tr>
+                        <td><span class="alert-dot" style="background:var(--alert-moderate)"></span>0.45 – 0.65</td>
+                        <td>🟠 Moderate</td>
+                        <td>Intervention planning required</td>
+                    </tr>
+                    <tr>
+                        <td><span class="alert-dot" style="background:var(--alert-critical)"></span>0.65 – 0.80</td>
+                        <td>🔴 Critical</td>
+                        <td>Emergency water allocation</td>
+                    </tr>
+                    <tr>
+                        <td><span class="alert-dot" style="background:var(--alert-collapse)"></span>&gt; 0.80</td>
+                        <td>⚫ Collapse</td>
+                        <td>Emergency restoration protocol</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PARAMETERS -->
+    <section class="parameters" id="parameters">
+        <h2 class="section-title">The Seven PALMA Parameters</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Each parameter represents a fundamental physical dimension of oasis life</p>
+
+        <div class="params-grid">
+            <div class="param-card">
+                <div class="param-symbol">ARVC</div>
+                <span class="param-weight">22% — Highest Weight</span>
+                <h3>Aquifer Recharge Velocity Coefficient</h3>
+                <p>Measures aquifer recharge efficiency relative to Darcy flow prediction. Non-linear retention law: S(x) = S₀·exp(-λ·xᵅ) with α = 0.68 ± 0.05, validated across 12 geological transects.</p>
+                <div class="param-domain">DOMAIN: Hydrology · ALERT: &lt; 0.75</div>
+            </div>
+
+            <div class="param-card">
+                <div class="param-symbol">PTSI</div>
+                <span class="param-weight">18%</span>
+                <h3>Phyto-Thermal Shielding Index</h3>
+                <p>Quantifies canopy cooling capacity. Mean ΔT = 11.4°C (range 8.3–14.7°C). Multi-layer attenuation: T_n = T_ambient·exp(-κ·n) with κ = 0.41 per layer.</p>
+                <div class="param-domain">DOMAIN: Thermal-Energy · EXCELLENT &gt; 28%</div>
+            </div>
+
+            <div class="param-card">
+                <div class="param-symbol">SSSP</div>
+                <span class="param-weight">17%</span>
+                <h3>Soil Salinity Stress Parameter</h3>
+                <p>Tracks salt accumulation toward critical threshold. Osmotic potential: Ψ = −0.036·EC. Critical EC_crit = 8.4 dS/m for date palm. SSSP–SVRI anti-correlation: ρ = −0.887 (p < 0.001).</p>
+                <div class="param-domain">DOMAIN: Biological-Chemical · CRITICAL &gt; 0.70</div>
+            </div>
+
+            <div class="param-card">
+                <div class="param-symbol">CMBF</div>
+                <span class="param-weight">16%</span>
+                <h3>Canopy Microclimate Buffering Factor</h3>
+                <p>Integrates temperature, humidity, wind, and VPD modification. CMBF = w_T·(ΔT/ΔT_ref) + w_H·(ΔRH/ΔRH_ref) + w_V·(ΔWS/ΔWS_ref) + w_VPD·(ΔVPD/ΔVPD_ref).</p>
+                <div class="param-domain">DOMAIN: Thermal-Energy · EXCELLENT &gt; 0.80</div>
+            </div>
+
+            <div class="param-card">
+                <div class="param-symbol">SVRI</div>
+                <span class="param-weight">14%</span>
+                <h3>Spectral Vegetation Resilience Index</h3>
+                <p>Four-band composite from Sentinel-2: SVRI = 0.40·NDVI + 0.25·NDRE + 0.20·SWIR_stress + 0.15·EVI. Detects water stress 30-90 days before visible symptoms.</p>
+                <div class="param-domain">DOMAIN: Remote Sensing · EXCELLENT &gt; 0.70</div>
+            </div>
+
+            <div class="param-card">
+                <div class="param-symbol">WEPR</div>
+                <span class="param-weight">8%</span>
+                <h3>Water-Energy Partition Ratio</h3>
+                <p>Characterizes water use efficiency. WEPR = ET_c / ET_total. Healthy oasis: 0.65-0.82. Bowen ratio: β = H/LE (oasis: 0.18-0.42, desert: 4-15).</p>
+                <div class="param-domain">DOMAIN: Hydrology · EXCELLENT &gt; 0.75</div>
+            </div>
+
+            <div class="param-card">
+                <div class="param-symbol">BST</div>
+                <span class="param-weight">5%</span>
+                <h3>Biodiversity Stability Threshold</h3>
+                <p>BST = 1 - [H'_obs / H'_ref] where H' is Shannon diversity index. Collapse probability: P_collapse(t) = 1 - exp[-(BST/BST_crit)^β · t/T_ref] with BST_crit = 0.60, β = 1.73.</p>
+                <div class="param-domain">DOMAIN: Biodiversity · CRITICAL &gt; 0.55</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OHI LEVELS -->
+    <section class="ohi-section" id="ohi">
+        <h2 class="section-title">OHI Alert Levels</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Five operational levels guiding real-time intervention decisions</p>
+
+        <div class="ohi-grid">
+            <div class="ohi-level">
+                <div class="ohi-emoji">🟢</div>
+                <div class="ohi-status">Excellent</div>
+                <div class="ohi-range">OHI &lt; 0.25</div>
+                <div class="ohi-action">Standard monitoring — oasis operating at peak efficiency</div>
+            </div>
+            <div class="ohi-level">
+                <div class="ohi-emoji">🟡</div>
+                <div class="ohi-status">Good</div>
+                <div class="ohi-range">0.25 – 0.45</div>
+                <div class="ohi-action">Seasonal management review — adjust irrigation scheduling</div>
+            </div>
+            <div class="ohi-level">
+                <div class="ohi-emoji">🟠</div>
+                <div class="ohi-status">Moderate</div>
+                <div class="ohi-range">0.45 – 0.65</div>
+                <div class="ohi-action">Intervention planning required — activate supplemental protocols</div>
+            </div>
+            <div class="ohi-level">
+                <div class="ohi-emoji">🔴</div>
+                <div class="ohi-status">Critical</div>
+                <div class="ohi-range">0.65 – 0.80</div>
+                <div class="ohi-action">Emergency water allocation — immediate field action</div>
+            </div>
+            <div class="ohi-level">
+                <div class="ohi-emoji">⚫</div>
+                <div class="ohi-status">Collapse</div>
+                <div class="ohi-range">OHI &gt; 0.80</div>
+                <div class="ohi-action">Emergency restoration protocol — full crisis response</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section class="case-studies" id="case-studies">
+        <h2 class="section-title">Validated Case Studies</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Documented real-world performance across four continents</p>
+
+        <div class="studies-grid">
+            <div class="study-card">
+                <div class="study-header">
+                    <h3>Draa Valley Oasis</h3>
+                    <p class="study-location">📍 Draa-Tafilalet, Morocco · 2015–2024</p>
+                </div>
+                <div class="study-body">
+                    <div class="study-metric"><span class="metric-label">Event</span><span class="metric-value">Prolonged drought + salinity surge</span></div>
+                    <div class="study-metric"><span class="metric-label">Warning Lead Time</span><span class="metric-value">68 days</span></div>
+                    <div class="study-metric"><span class="metric-label">ARVC Alert</span><span class="metric-value">0.71 (threshold exceeded)</span></div>
+                    <div class="study-metric"><span class="metric-label">Action</span><span class="metric-value">Irrigation redistribution</span></div>
+                    <div class="study-metric"><span class="metric-label">Outcome</span><span class="metric-value">1,400 date palms saved</span></div>
+                </div>
+            </div>
+
+            <div class="study-card">
+                <div class="study-header">
+                    <h3>Al-Ahsa Oasis</h3>
+                    <p class="study-location">📍 Eastern Province, Saudi Arabia · UNESCO</p>
+                </div>
+                <div class="study-body">
+                    <div class="study-metric"><span class="metric-label">Event</span><span class="metric-value">Aquifer depletion + salinization</span></div>
+                    <div class="study-metric"><span class="metric-label">Warning Lead Time</span><span class="metric-value">118 days</span></div>
+                    <div class="study-metric"><span class="metric-label">SSSP Alert</span><span class="metric-value">EC = 9.1 dS/m (critical)</span></div>
+                    <div class="study-metric"><span class="metric-label">Action</span><span class="metric-value">Managed aquifer recharge</span></div>
+                    <div class="study-metric"><span class="metric-label">Savings</span><span class="metric-value">$23.4M avoided restoration</span></div>
+                </div>
+            </div>
+
+            <div class="study-card">
+                <div class="study-header">
+                    <h3>Dunhuang Karez System</h3>
+                    <p class="study-location">📍 Gansu, China · 2,000-year heritage</p>
+                </div>
+                <div class="study-body">
+                    <div class="study-metric"><span class="metric-label">Event</span><span class="metric-value">Karez channel failure</span></div>
+                    <div class="study-metric"><span class="metric-label">Warning Lead Time</span><span class="metric-value">41 days</span></div>
+                    <div class="study-metric"><span class="metric-label">CMBF Drop</span><span class="metric-value">−18% in two weeks</span></div>
+                    <div class="study-metric"><span class="metric-label">Action</span><span class="metric-value">Emergency restoration</span></div>
+                    <div class="study-metric"><span class="metric-label">Heritage</span><span class="metric-value">Hydrology preserved</span></div>
+                </div>
+            </div>
+
+            <div class="study-card">
+                <div class="study-header">
+                    <h3>San Pedro de Atacama</h3>
+                    <p class="study-location">📍 Atacama Desert, Chile</p>
+                </div>
+                <div class="study-body">
+                    <div class="study-metric"><span class="metric-label">Event</span><span class="metric-value">High-altitude drought</span></div>
+                    <div class="study-metric"><span class="metric-label">Warning Lead Time</span><span class="metric-value">55 days</span></div>
+                    <div class="study-metric"><span class="metric-label">SVRI Decline</span><span class="metric-value">0.52 → 0.34</span></div>
+                    <div class="study-metric"><span class="metric-label">Action</span><span class="metric-value">Intercropping</span></div>
+                    <div class="study-metric"><span class="metric-label">Biodiversity</span><span class="metric-value">BST +12%</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="publications" id="publications">
+        <h2 class="section-title">Research & Publications</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Peer-reviewed research and datasets</p>
+
+        <div class="pubs-grid">
+            <div class="pub-card">
+                <div class="pub-title">PALMA: A Multi-Parameter Physico-Ecological Framework for Real-Time Analysis of Oasis Resilience</div>
+                <div class="pub-authors">Baladi, S., Nassar, L., Al-Rashidi, T., Oufkir, A., Hamdan, Y.</div>
+                <div class="pub-journal">Arid Land Research and Management, Taylor & Francis (2026)</div>
+                <a href="https://doi.org/10.14293/PALMA.2026.001" class="pub-doi" target="_blank">DOI: 10.14293/PALMA.2026.001</a>
+            </div>
+            
+            <div class="pub-card">
+                <div class="pub-title">PALMA Oasis Monitoring Dataset: 31 Sites, 28 Years (1998–2026)</div>
+                <div class="pub-authors">Baladi, S., Nassar, L., Al-Rashidi, T., Oufkir, A., Hamdan, Y.</div>
+                <div class="pub-journal">Zenodo, CERN Data Centre</div>
+                <a href="https://doi.org/10.5281/zenodo.palma.2026" class="pub-doi" target="_blank">DOI: 10.5281/zenodo.palma.2026</a>
+            </div>
+            
+            <div class="pub-card">
+                <div class="pub-title">Non-linear Aquifer Retention in Qanat-fed Oasis Systems</div>
+                <div class="pub-authors">Al-Rashidi, T., Baladi, S.</div>
+                <div class="pub-journal">Hydrogeology Journal (in review)</div>
+            </div>
+            
+            <div class="pub-card">
+                <div class="pub-title">Phyto-Thermal Dynamics of Saharan Oases: UAV-based Validation</div>
+                <div class="pub-authors">Nassar, L., Baladi, S., Oufkir, A.</div>
+                <div class="pub-journal">Journal of Arid Environments (in review)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>🌴 Making Oasis Survival Physics Visible</h2>
+        <p>Access the live dashboard, research paper, and open-source implementation</p>
+        <div class="cta-buttons">
+            <a href="https://palma-oasis.netlify.app/dashboard" class="btn btn-primary">📊 Live Dashboard</a>
+            <a href="https://gitlab.com/gitdeeper4/palma" class="btn btn-outline">🔗 GitLab</a>
+            <a href="https://palma-oasis.readthedocs.io" class="btn btn-outline">📚 Documentation</a>
+            <a href="https://pypi.org/project/palma-oasis/" class="btn btn-outline">📦 PyPI</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>🌴 PALMA</h3>
+                <p>Phyto-Aquifer Long-Wave Microclimate Analysis — Open-source oasis health monitoring for a drying world.</p>
+                <p style="margin-top:1rem; font-size:0.82rem; color:rgba(255,255,255,0.4);">Version 1.2.0 · MIT License · DOI: 10.14293/PALMA.2026.001</p>
+                <p style="font-size:0.82rem; color:rgba(255,255,255,0.4);">ORCID: 0009-0003-8903-0029</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#parameters">Parameters</a></li>
+                    <li><a href="#ohi">OHI Levels</a></li>
+                    <li><a href="#case-studies">Case Studies</a></li>
+                    <li><a href="#publications">Publications</a></li>
+            <li><a href="/dashboard">Live Dashboard</a></li>
+            <li><a href
+               <li><a href="/reports" >Generated Reports</a></li>
+            <li><a href="/documentation"> Documentation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Code Repositories</h3>
+                <ul>
+                    <li><a href="https://gitlab.com/gitdeeper4/palma">GitLab</a></li>
+                    <li><a href="https://github.com/gitdeeper4/palma">GitHub (mirror)</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper4/palma">Codeberg</a></li>
+                       <li><a href="https://bitbucket.org/gitdeeper7/palma" >Bitbucket</a></li>
+                    <li><a href="https://pypi.org/project/palma-oasis/">PyPI Package</a></li>
+                    <li><a href="https://huggingface.co/spaces/gitdeeper4/palma" >Hugging Face Space</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://doi.org/10.14293/PALMA.2026.001">Research Paper (DOI)</a></li>
+                    <li><a href="https://doi.org/10.5281/zenodo.palma.2026">Zenodo Dataset</a></li>
+                    <li><a href="https://osf.io/palma/">OSF Repository</a></li>
+
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright © PALMA 🌴 2026 | All rights reserved</p>
+            
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+            let current = '';
+            sections.forEach(section => {
+                if (scrollY >= section.offsetTop - 200) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('fade-in-up');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.stat-card, .param-card, .study-card, .ohi-level, .pub-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

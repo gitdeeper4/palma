@@ -1,0 +1,27 @@
+{
+  "site": "tafilalet",
+  "timestamp": "2026-02-19T15:56:54.446081",
+  "results": {
+    "piezometers": {
+      "type": "Piezometer",
+      "files_found": 1,
+      "healthy": true,
+      "issues": [],
+      "latest_data": "2026-02-19T00:00:00",
+      "days_old": 0
+    },
+    "soil_ec": {
+      "type": "Soil EC",
+      "files_found": 1,
+      "healthy": true,
+      "issues": []
+    },
+    "thermocouples": {
+      "type": "Thermocouple",
+      "files_found": 1,
+      "healthy": true,
+      "issues": []
+    },
+    "overall_healthy": true
+  }
+}

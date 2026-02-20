@@ -1,0 +1,20 @@
+============================================================
+PALMA MONTHLY
+============================================================
+
+Site: tafilalet
+Date: 2026-02
+Generated: 2026-02-19T15:56:51.459580
+
+SUMMARY:
+  mean_ohi: 0.391
+  ohi_trend: 0.005
+  status: EXCELLENT
+  days_in_month: 30
+
+RECOMMENDATIONS:
+  • Continue current management practices
+  • Monitor salinity trends
+  • Prepare for seasonal changes
+
+============================================================

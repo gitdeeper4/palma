@@ -1,0 +1,32 @@
+{
+  "report_type": "monthly",
+  "site": "tafilalet",
+  "month": "2026-02",
+  "generated_at": "2026-02-19T15:56:51.459580",
+  "summary": {
+    "mean_ohi": 0.391,
+    "ohi_trend": 0.005,
+    "status": "EXCELLENT",
+    "days_in_month": 30
+  },
+  "parameter_trends": {
+    "ARVC": 0.002,
+    "PTSI": -0.028,
+    "SSSP": -0.015,
+    "CMBF": 0.018,
+    "SVRI": -0.041,
+    "WEPR": -0.017,
+    "BST": 0.005
+  },
+  "alerts_summary": {
+    "total_alerts": 3,
+    "critical_alerts": 0,
+    "moderate_alerts": 3
+  },
+  "recommendations": [
+    "Continue current management practices",
+    "Monitor salinity trends",
+    "Prepare for seasonal changes"
+  ],
+  "timestamp": "2026-02-19T15:56:51.487532"
+}

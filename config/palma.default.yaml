@@ -1,0 +1,130 @@
+# PALMA Default Configuration - Version 1.0.0
+# جميع المسارات نسبية بالنسبة لجذر المشروع
+
+system:
+  version: "1.0.0"
+  log_level: INFO
+  timezone: UTC
+  data_dir: "data/"                    # نسبي: ./data/
+  log_dir: "logs/"                      # نسبي: ./logs/
+  config_dir: "config/"                  # نسبي: ./config/
+  sites_dir: "config/sites/"             # نسبي: ./config/sites/
+
+database:
+  host: localhost
+  port: 5432
+  name: palma_db
+  user: palma_user
+  password: ${PALMA_DB_PASSWORD}
+  timescaledb: true
+  pool_size: 10
+  max_overflow: 20
+
+remote_sensing:
+  sentinel2:
+    provider: copernicus_hub
+    cloud_threshold: 0.20
+    revisit_days: 5
+  modis:
+    product: MOD11A1
+    resolution: 250
+  landsat:
+    provider: usgs
+    collections: [8, 9]
+
+parameters:
+  arvc:
+    darcy_correction: true
+    alpha: 0.68
+    alert_thresholds:
+      excellent: 1.10
+      good: 0.90
+      moderate: 0.75
+      critical: 0.60
+  ptsi:
+    k_extinction: 0.52
+    layer_attenuation: 0.41
+    alert_thresholds:
+      excellent: 28.0
+      good: 22.0
+      moderate: 16.0
+      critical: 10.0
+  sssp:
+    ec_critical: 8.4
+    ec_baseline: 1.2
+    sampling_depths: [15, 30, 60, 90]
+    alert_thresholds:
+      excellent: 0.20
+      good: 0.45
+      moderate: 0.70
+      critical: 0.90
+  cmbf:
+    weights:
+      temperature: 0.35
+      humidity: 0.28
+      wind: 0.18
+      vpd: 0.19
+    alert_thresholds:
+      excellent: 0.80
+      good: 0.65
+      moderate: 0.50
+      critical: 0.35
+  svri:
+    weights:
+      ndvi: 0.40
+      ndre: 0.25
+      swir: 0.20
+      evi: 0.15
+    alert_thresholds:
+      excellent: 0.70
+      good: 0.55
+      moderate: 0.40
+      critical: 0.25
+  wepr:
+    productive_fraction: 0.75
+    alert_thresholds:
+      excellent: 0.75
+      good: 0.60
+      moderate: 0.45
+      critical: 0.30
+  bst:
+    reference_period: "1998-2000"
+    collapse_threshold: 0.60
+    alert_thresholds:
+      excellent: 0.15
+      good: 0.35
+      moderate: 0.55
+      critical: 0.75
+
+ohi:
+  weights:
+    ARVC: 0.22
+    PTSI: 0.18
+    SSSP: 0.17
+    CMBF: 0.16
+    SVRI: 0.14
+    WEPR: 0.08
+    BST: 0.05
+  alert_thresholds:
+    excellent: 0.25
+    good: 0.45
+    moderate: 0.65
+    critical: 0.80
+
+alerts:
+  channels:
+    email: true
+    sms: false
+    webhook: false
+  lead_time_warning_days: 14
+
+pipeline:
+  scheduler_interval: 3600
+  max_workers: 2
+  retry_attempts: 3
+  jobs:
+    sentinel2: "0 2 * * *"
+    modis: "0 3 * * *"
+    piezometers: "*/15 * * * *"
+    soil_ec: "0 * * * *"
+    compute_ohi: "0 1 * * *"

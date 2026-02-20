@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use PALMA in your research, please cite it as below."
+title: "PALMA: Phyto-Aquifer Long-Wave Microclimate Analysis Framework"
+type: software
+authors:
+  - family-names: Baladi
+    given-names: Samir
+    orcid: "https://orcid.org/0009-0003-8903-0029"
+    email: gitdeeper@gmail.com
+  - family-names: Nassar
+    given-names: Leila
+    affiliation: "Desert Ecology Research Center, Algeria"
+  - family-names: Al-Rashidi
+    given-names: Tariq
+    affiliation: "Arabian Peninsula Environmental Sciences Institute"
+  - family-names: Oufkir
+    given-names: Amina
+    affiliation: "Moroccan Royal Institute for Desert Studies"
+  - family-names: Hamdan
+    given-names: Youssef
+    affiliation: "MENA Sustainable Agriculture Center"
+
+identifiers:
+  - type: doi
+    value: 10.14293/PALMA.2026.001
+  - type: url
+    value: "https://palma-oasis.netlify.app"
+  - type: software
+    value: "https://gitlab.com/gitdeeper4/palma"
+
+version: 1.2.0
+date-released: 2026-02-20
+license: MIT
+repository-code: "https://gitlab.com/gitdeeper4/palma"
+repository-artifact: "https://pypi.org/project/palma-oasis"
+
+keywords:
+  - oasis ecology
+  - hydrology
+  - remote sensing
+  - climate change
+  - groundwater
+  - salinity
+  - biodiversity
+
+preferred-citation:
+  type: article
+  title: "PALMA: A Multi-Parameter Framework for Oasis Ecosystem Monitoring"
+  authors:
+    - family-names: Baladi
+      given-names: Samir
+    - family-names: Nassar
+      given-names: Leila
+    - family-names: Al-Rashidi
+      given-names: Tariq
+  year: 2026
+  journal: "Arid Land Research and Management"
+  doi: 10.14293/PALMA.2026.001

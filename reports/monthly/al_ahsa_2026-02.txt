@@ -1,0 +1,20 @@
+============================================================
+PALMA MONTHLY
+============================================================
+
+Site: al_ahsa
+Date: 2026-02
+Generated: 2026-02-19T15:56:51.121257
+
+SUMMARY:
+  mean_ohi: 0.47
+  ohi_trend: -0.03
+  status: GOOD
+  days_in_month: 30
+
+RECOMMENDATIONS:
+  • Continue current management practices
+  • Monitor salinity trends
+  • Prepare for seasonal changes
+
+============================================================

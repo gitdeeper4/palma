@@ -1,0 +1,36 @@
+{
+  "report_type": "daily",
+  "site": "al_ahsa",
+  "date": "2026-02-19",
+  "generated_at": "2026-02-19T16:28:27.784759",
+  "summary": {
+    "ohi_value": 0.391,
+    "status": "CRITICAL",
+    "lead_time_days": 63.0
+  },
+  "parameters": {
+    "ARVC": 0.122,
+    "PTSI": 0.52,
+    "SSSP": 0.584,
+    "CMBF": 0.26,
+    "SVRI": 0.667,
+    "WEPR": 0.607,
+    "BST": 0.788
+  },
+  "alerts": {
+    "active": 0,
+    "critical": 1,
+    "moderate": 0
+  },
+  "weather": {
+    "temperature_c": 39.3,
+    "humidity_pct": 30.3,
+    "wind_speed_ms": 3.3,
+    "precipitation_mm": 0.6
+  },
+  "recommendations": [
+    "Continue standard monitoring",
+    "Check irrigation schedules",
+    "Review parameter trends"
+  ]
+}

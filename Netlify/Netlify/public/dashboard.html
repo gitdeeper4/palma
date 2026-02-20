@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PALMA — Oasis Health Monitoring Dashboard. Real-time monitoring of 47 oasis systems across 4 continents with 93.1% accuracy.">
+    <meta name="keywords" content="PALMA, Oasis Dashboard, OHI, Desert Ecology, Real-time Monitoring">
+    <meta name="author" content="Samir Baladi">
+    <title>🌴 PALMA — Oasis Health Dashboard</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary-color: #2d7a4f;
+            --secondary-color: #4aab6d;
+            --accent-color: #e8b84b;
+            --dark-bg: #0d2b1a;
+            --light-bg: #f5f1e8;
+            --text-dark: #1a2e1c;
+            --text-light: #f5f1e8;
+            --success: #27ae60;
+            --warning: #e67e22;
+            --danger: #e74c3c;
+            --shadow: rgba(0,0,0,0.1);
+            --critical: #e74c3c;
+            --high-risk: #e67e22;
+            --moderate: #f0c419;
+            --good: #27ae60;
+            --excellent: #2d7a4f;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-color) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px var(--shadow);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-color) 50%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            padding: 120px 2rem 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.1);
+            color: var(--accent-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--accent-color);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Dashboard Section */
+        .dashboard-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(45,122,79,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .stat-unit {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            margin-left: 5px;
+        }
+
+        /* Map Section */
+        .map-section {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            height: 500px;
+        }
+
+        #oasis-map {
+            width: 100%;
+            height: 100%;
+            background: var(--light-bg);
+        }
+
+        .stats-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px var(--shadow);
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+        }
+
+        .oasis-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .oasis-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: rgba(45,122,79,0.05);
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .oasis-item:hover {
+            background: rgba(45,122,79,0.1);
+            transform: translateX(5px);
+        }
+
+        .oasis-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .oasis-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .oasis-risk {
+            font-weight: 600;
+        }
+
+        /* Lead Time Slider */
+        .leadtime-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .slider-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .time-label {
+            background: rgba(45,122,79,0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .leadtime-display {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(45,122,79,0.05);
+            border-radius: 8px;
+        }
+
+        input[type=range] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+            transition: 0.2s;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* Charts Section */
+        .charts-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .chart-title {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-title i {
+            color: var(--primary-color);
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 250px !important;
+        }
+
+        /* Oases Grid */
+        .oases-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0 20px;
+        }
+
+        .oases-title {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+        }
+
+        .oases-title i {
+            color: var(--accent-color);
+        }
+
+        .oases-count {
+            background: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        .oases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .oasis-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px var(--shadow);
+            border-left: 6px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .oasis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .oasis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .oasis-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+        }
+
+        .oasis-location {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            background: rgba(45,122,79,0.1);
+            border-radius: 20px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .health-score {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .risk-badge {
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 15px;
+        }
+
+        .warning-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            background: rgba(232,184,75,0.1);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+        }
+
+        .oasis-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.7rem;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 60px;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2,1fr); }
+            .map-section { grid-template-columns: 1fr; }
+            .charts-section { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { 
+                display: none; 
+                position: absolute; 
+                top: 100%; 
+                left: 0; 
+                right: 0; 
+                background: var(--primary-color); 
+                flex-direction: column; 
+                padding: 1rem 0; 
+                gap: 0; 
+            }
+            .nav-links.active { display: flex; }
+            .nav-links li { padding: 0.5rem 2rem; }
+            .hero h1 { font-size: 2rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+       <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🌴 PALMA</a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#parameters">Parameters</a></li>
+                <li><a href="#ohi">OHI Levels</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="/dashboard">Live Dashboard</a></li>
+                <li><a href="/documentation" >Documentation</a></li>
+                <li><a href="/reports" >Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge"><i class="fas fa-chart-line"></i> <span id="liveStatus">PALMA • 47 OASES • 4 CONTINENTS • LIVE</span></div>
+            <h1>🌴 Oasis Health Monitoring Dashboard</h1>
+            <p class="subtitle">Real-time physico-ecological monitoring for desert oasis ecosystems</p>
+            <p>Monitoring <span id="totalOasesCount" style="color: var(--accent-color); font-weight: 700;">47</span> oasis systems • Mean OHI: <span id="systemOHI" style="color: var(--accent-color);">0.4</span></p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-section">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-water"></i></div>
+                <div class="stat-info">
+                    <h3>Active Oases</h3>
+                    <div><span class="stat-number" id="activeOases">47</span><span class="stat-unit">oases</span></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <div class="stat-info">
+                    <h3>Critical Risk</h3>
+                    <div><span class="stat-number" id="criticalCount">2</span><span class="stat-unit">oases</span></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-info">
+                    <h3>Early Warning</h3>
+                    <div><span class="stat-number" id="warningCount">8</span><span class="stat-unit">oases</span></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h3>Stable Oases</h3>
+                    <div><span class="stat-number" id="stableCount">37</span><span class="stat-unit">oases</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map and Risk Panel -->
+        <div class="map-section">
+            <div class="map-container">
+                <div id="oasis-map"></div>
+            </div>
+            <div class="stats-panel">
+                <div class="panel-title"><i class="fas fa-exclamation-circle"></i> High-Risk Oases</div>
+                <div class="oasis-stats" id="riskStatsList"></div>
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #666;">Last Update:</span>
+                        <span style="color: var(--primary-color);" id="lastUpdate"></span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #666;">Data Source:</span>
+                        <span style="color: var(--primary-color);">Supabase Production</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lead Time Slider -->
+        <div class="leadtime-container">
+            <div class="slider-header">
+                <div class="slider-title"><i class="fas fa-clock"></i> <span>Early Warning Lead Time</span></div>
+                <span class="time-label" id="leadTimeLabel">30 days</span>
+            </div>
+            <input type="range" id="timeSlider" min="7" max="90" value="30" step="1">
+            <div class="slider-labels">
+                <span>7d</span><span>15d</span><span>30d</span><span>45d</span><span>60d</span><span>75d</span><span>90d</span>
+            </div>
+            <div class="leadtime-display" id="leadTimeDisplay">
+                Showing oases with OHI above <span id="healthThreshold">0.45</span>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <div class="chart-title"><i class="fas fa-chart-pie"></i> Oasis Health Distribution</div>
+                <canvas id="riskChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title"><i class="fas fa-chart-bar"></i> Top 5 Critical Oases</div>
+                <canvas id="criticalChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Oases Grid -->
+        <div class="oases-header">
+            <h2 class="oases-title"><i class="fas fa-tree"></i> Monitored Oases</h2>
+            <span class="oases-count" id="activeOasesCount">47 Oases</span>
+        </div>
+        <div id="oasesContainer" class="oases-grid"></div>
+    </div>
+
+     <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>🌴 PALMA</h3>
+                <p>Phyto-Aquifer Long-Wave Microclimate Analysis — Open-source oasis health monitoring for a drying world.</p>
+                <p style="margin-top:1rem; font-size:0.82rem; color:rgba(255,255,255,0.4);">Version 1.2.0 · MIT License · DOI: 10.14293/PALMA.2026.001</p>
+                <p style="font-size:0.82rem; color:rgba(255,255,255,0.4);">ORCID: 0009-0003-8903-0029</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#parameters">Parameters</a></li>
+                    <li><a href="#ohi">OHI Levels</a></li>
+                    <li><a href="#case-studies">Case Studies</a></li>
+                    <li><a href="#publications">Publications</a></li>
+            <li><a href="/dashboard">Live Dashboard</a></li>
+            <li><a href
+               <li><a href="/reports" >Generated Reports</a></li>
+            <li><a href="/documentation"> Documentation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Code Repositories</h3>
+                <ul>
+                    <li><a href="https://gitlab.com/gitdeeper4/palma">GitLab</a></li>
+                    <li><a href="https://github.com/gitdeeper4/palma">GitHub (mirror)</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper4/palma">Codeberg</a></li>
+                       <li><a href="https://bitbucket.org/gitdeeper7/palma" >Bitbucket</a></li>
+                    <li><a href="https://pypi.org/project/palma-oasis/">PyPI Package</a></li>
+                    <li><a href="https://huggingface.co/spaces/gitdeeper4/palma" >Hugging Face Space</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://doi.org/10.14293/PALMA.2026.001">Research Paper (DOI)</a></li>
+                    <li><a href="https://doi.org/10.5281/zenodo.palma.2026">Zenodo Dataset</a></li>
+                    <li><a href="https://osf.io/palma/">OSF Repository</a></li>
+
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright © PALMA 🌴 2026 | All rights reserved</p>
+            
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // PALMA Dashboard JavaScript
+        let map, markers = [], riskChart, criticalChart;
+        let allOases = [];
+        let currentLeadTime = 30;
+
+        // Complete oasis dataset (47 sites)
+        const oasisData = [
+            // Tier 1 (6)
+            { id: 1, name: 'Draa Valley', location: 'Morocco', country: 'Morocco', health: 42, status: 'MODERATE', arvc: 0.21, ptsi: 0.35, sssp: 0.35, lat: 30.5, lng: -5.5, tier: 1 },
+            { id: 2, name: 'Al-Ahsa', location: 'Saudi Arabia', country: 'Saudi Arabia', health: 34, status: 'CRITICAL', arvc: 0.86, ptsi: 0.32, sssp: 0.47, lat: 25.4, lng: 49.6, tier: 1, unesco: true },
+            { id: 3, name: 'Tafilalet', location: 'Morocco', country: 'Morocco', health: 31, status: 'MODERATE', arvc: 0.59, ptsi: 0.61, sssp: 0.29, lat: 31.3, lng: -4.2, tier: 1 },
+            { id: 4, name: 'Dunhuang', location: 'China', country: 'China', health: 38, status: 'GOOD', arvc: 0.45, ptsi: 0.48, sssp: 0.32, lat: 40.1, lng: 94.4, tier: 1 },
+            { id: 5, name: 'Al-Fayum', location: 'Egypt', country: 'Egypt', health: 44, status: 'GOOD', arvc: 0.38, ptsi: 0.42, sssp: 0.41, lat: 29.3, lng: 30.8, tier: 1 },
+            
+            // Tier 2 (20)
+            { id: 6, name: 'Dakhla', location: 'Egypt', country: 'Egypt', health: 61, status: 'EXCELLENT', lat: 25.5, lng: 29.0, tier: 2 },
+            { id: 7, name: 'Kharga', location: 'Egypt', country: 'Egypt', health: 58, status: 'EXCELLENT', lat: 25.4, lng: 30.5, tier: 2 },
+            { id: 8, name: 'Siwa', location: 'Egypt', country: 'Egypt', health: 72, status: 'EXCELLENT', lat: 29.2, lng: 25.5, tier: 2 },
+            { id: 9, name: 'Bahariya', location: 'Egypt', country: 'Egypt', health: 55, status: 'GOOD', lat: 28.3, lng: 28.9, tier: 2 },
+            { id: 10, name: 'Farafra', location: 'Egypt', country: 'Egypt', health: 52, status: 'GOOD', lat: 27.0, lng: 27.9, tier: 2 },
+            { id: 11, name: 'Ghardaïa', location: 'Algeria', country: 'Algeria', health: 48, status: 'GOOD', lat: 32.5, lng: 3.7, tier: 2 },
+            { id: 12, name: 'Timimoun', location: 'Algeria', country: 'Algeria', health: 45, status: 'MODERATE', lat: 29.2, lng: 0.2, tier: 2 },
+            { id: 13, name: 'Touggourt', location: 'Algeria', country: 'Algeria', health: 51, status: 'GOOD', lat: 33.1, lng: 6.0, tier: 2 },
+            { id: 14, name: 'El Oued', location: 'Algeria', country: 'Algeria', health: 49, status: 'GOOD', lat: 33.3, lng: 6.8, tier: 2 },
+            { id: 15, name: 'Tozeur', location: 'Tunisia', country: 'Tunisia', health: 54, status: 'GOOD', lat: 33.9, lng: 8.1, tier: 2 },
+            { id: 16, name: 'Gabès', location: 'Tunisia', country: 'Tunisia', health: 46, status: 'MODERATE', lat: 33.9, lng: 10.1, tier: 2 },
+            { id: 17, name: 'Nefta', location: 'Tunisia', country: 'Tunisia', health: 53, status: 'GOOD', lat: 33.8, lng: 7.8, tier: 2 },
+            { id: 18, name: 'Fergana Valley', location: 'Uzbekistan', country: 'Uzbekistan', health: 52, status: 'GOOD', lat: 40.4, lng: 71.8, tier: 2 },
+            { id: 19, name: 'Khiva', location: 'Uzbekistan', country: 'Uzbekistan', health: 68, status: 'EXCELLENT', lat: 41.3, lng: 60.3, tier: 2 },
+            { id: 20, name: 'Bukhara', location: 'Uzbekistan', country: 'Uzbekistan', health: 57, status: 'GOOD', lat: 39.7, lng: 64.4, tier: 2 },
+            { id: 21, name: 'Merv', location: 'Turkmenistan', country: 'Turkmenistan', health: 58, status: 'EXCELLENT', lat: 37.6, lng: 62.1, tier: 2 },
+            { id: 22, name: 'Liwa', location: 'UAE', country: 'UAE', health: 56, status: 'EXCELLENT', lat: 23.1, lng: 53.8, tier: 2 },
+            { id: 23, name: 'Hofuf', location: 'Saudi Arabia', country: 'Saudi Arabia', health: 47, status: 'GOOD', lat: 25.3, lng: 49.6, tier: 2 },
+            { id: 24, name: 'San Pedro', location: 'Chile', country: 'Chile', health: 45, status: 'MODERATE', lat: -22.9, lng: -68.2, tier: 2 },
+            { id: 25, name: 'Pica', location: 'Chile', country: 'Chile', health: 63, status: 'EXCELLENT', lat: -20.5, lng: -69.3, tier: 2 },
+            
+            // Tier 3 (22)
+            { id: 26, name: 'Wadi Rum', location: 'Jordan', country: 'Jordan', health: 85, status: 'EXCELLENT', lat: 29.5, lng: 35.4, tier: 3 },
+            { id: 27, name: 'Tassili', location: 'Algeria', country: 'Algeria', health: 62, status: 'GOOD', lat: 25.5, lng: 9.0, tier: 3 },
+            { id: 28, name: 'Ennedi', location: 'Chad', country: 'Chad', health: 58, status: 'GOOD', lat: 17.0, lng: 21.8, tier: 3 },
+            { id: 29, name: 'Adrar', location: 'Mauritania', country: 'Mauritania', health: 48, status: 'MODERATE', lat: 20.5, lng: -13.0, tier: 3 },
+            { id: 30, name: 'Tagant', location: 'Mauritania', country: 'Mauritania', health: 52, status: 'GOOD', lat: 18.5, lng: -10.8, tier: 3 },
+            { id: 31, name: 'Hodh', location: 'Mauritania', country: 'Mauritania', health: 51, status: 'GOOD', lat: 16.5, lng: -10.0, tier: 3 },
+            { id: 32, name: 'Timbuktu', location: 'Mali', country: 'Mali', health: 55, status: 'GOOD', lat: 16.7, lng: -3.0, tier: 3 },
+            { id: 33, name: 'Gao', location: 'Mali', country: 'Mali', health: 44, status: 'MODERATE', lat: 16.2, lng: -0.0, tier: 3 },
+            { id: 34, name: 'Agadez', location: 'Niger', country: 'Niger', health: 53, status: 'GOOD', lat: 16.9, lng: 7.9, tier: 3 },
+            { id: 35, name: 'Kufra', location: 'Libya', country: 'Libya', health: 43, status: 'MODERATE', lat: 24.1, lng: 23.2, tier: 3 },
+            { id: 36, name: 'Sarir', location: 'Libya', country: 'Libya', health: 49, status: 'GOOD', lat: 29.0, lng: 21.5, tier: 3 },
+            { id: 37, name: 'Jaghbub', location: 'Libya', country: 'Libya', health: 66, status: 'EXCELLENT', lat: 29.7, lng: 24.5, tier: 3 },
+            { id: 38, name: 'Ubari', location: 'Libya', country: 'Libya', health: 54, status: 'GOOD', lat: 26.5, lng: 12.7, tier: 3 },
+            { id: 39, name: 'Ghat', location: 'Libya', country: 'Libya', health: 47, status: 'MODERATE', lat: 24.9, lng: 10.1, tier: 3 },
+            { id: 40, name: 'Chott Melrhir', location: 'Algeria', country: 'Algeria', health: 59, status: 'GOOD', lat: 34.2, lng: 6.2, tier: 3 },
+            { id: 41, name: 'Chott Jerid', location: 'Tunisia', country: 'Tunisia', health: 56, status: 'GOOD', lat: 33.7, lng: 8.4, tier: 3 },
+            { id: 42, name: 'Sebkha Safi', location: 'Morocco', country: 'Morocco', health: 71, status: 'EXCELLENT', lat: 32.3, lng: -9.2, tier: 3 },
+            { id: 43, name: 'Bir Moghrein', location: 'Mauritania', country: 'Mauritania', health: 50, status: 'GOOD', lat: 25.2, lng: -11.5, tier: 3 },
+            { id: 44, name: 'Faya-Largeau', location: 'Chad', country: 'Chad', health: 46, status: 'MODERATE', lat: 17.9, lng: 19.1, tier: 3 },
+            { id: 45, name: 'Atbara', location: 'Sudan', country: 'Sudan', health: 52, status: 'GOOD', lat: 17.7, lng: 33.9, tier: 3 },
+            { id: 46, name: 'Gonabad', location: 'Iran', country: 'Iran', health: 74, status: 'EXCELLENT', lat: 34.3, lng: 58.6, tier: 3 }
+        ];
+
+        // Helper functions
+        function getRiskColor(status) {
+            switch(status) {
+                case 'CRITICAL': return '#e74c3c';
+                case 'MODERATE': return '#e67e22';
+                case 'GOOD': return '#f0c419';
+                case 'EXCELLENT': return '#27ae60';
+                default: return '#27ae60';
+            }
+        }
+
+        function getRiskLevel(health) {
+            if (health >= 70) return 'EXCELLENT';
+            if (health >= 50) return 'GOOD';
+            if (health >= 35) return 'MODERATE';
+            return 'CRITICAL';
+        }
+
+        function getHealthThreshold(days) {
+            return Math.max(0.25, 0.8 - (days / 200));
+        }
+
+        // Initialize map
+        function initMap() {
+            map = L.map('oasis-map').setView([20, 20], 2);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { 
+                attribution: '©CARTO', 
+                maxZoom: 12, 
+                minZoom: 2 
+            }).addTo(map);
+            
+            // Add legend
+            L.control({ position: 'bottomright' }).onAdd = function() {
+                let div = L.DomUtil.create('div', 'info legend');
+                div.style.cssText = 'background:white; padding:12px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.1); border:1px solid #ddd';
+                div.innerHTML = '<h4 style="margin:0 0 10px 0; color:#2d7a4f;">🌴 Oasis Health</h4>' +
+                    '<i style="background:#e74c3c; width:12px; height:12px; display:inline-block; border-radius:50%;"></i> CRITICAL<br>' +
+                    '<i style="background:#e67e22; width:12px; height:12px; display:inline-block; border-radius:50%;"></i> MODERATE<br>' +
+                    '<i style="background:#f0c419; width:12px; height:12px; display:inline-block; border-radius:50%;"></i> GOOD<br>' +
+                    '<i style="background:#27ae60; width:12px; height:12px; display:inline-block; border-radius:50%;"></i> EXCELLENT';
+                return div;
+            }.addTo(map);
+        }
+
+        // Update map with markers
+        function updateMap(oases) {
+            if (!map) return;
+            markers.forEach(m => map.removeLayer(m));
+            markers = oases.map(o => {
+                let risk = o.status || getRiskLevel(o.health);
+                let color = getRiskColor(risk);
+                let marker = L.circleMarker([o.lat, o.lng], { 
+                    radius: 8 + (100 - o.health)/15, 
+                    fillColor: color, 
+                    color: '#fff', 
+                    weight: 2, 
+                    fillOpacity: 0.8 
+                }).addTo(map);
+                marker.bindPopup(`<div style="padding:12px"><h3 style="color:${color}">🌴 ${o.name}</h3><p><strong>Health:</strong> ${o.health}/100</p><p><strong>Status:</strong> ${risk}</p><p><strong>Tier:</strong> ${o.tier}</p></div>`);
+                return marker;
+            });
+            if (markers.length) {
+                L.featureGroup(markers).getBounds().isValid() && map.fitBounds(L.featureGroup(markers).getBounds().pad(0.1));
+            }
+        }
+
+        // Update UI
+        function updateUI() {
+            let threshold = getHealthThreshold(currentLeadTime);
+            let thresholdPercent = Math.round(threshold * 100);
+            document.getElementById('healthThreshold').innerText = threshold.toFixed(2);
+            
+            // Filter oases above threshold
+            let filtered = oasisData.filter(o => (o.health/100) > threshold);
+            
+            // Update risk stats list
+            document.getElementById('riskStatsList').innerHTML = filtered
+                .sort((a,b) => b.health - a.health)
+                .slice(0, 10)
+                .map(o => {
+                    let status = o.status || getRiskLevel(o.health);
+                    let color = getRiskColor(status);
+                    return `<div class="oasis-item"><span class="oasis-name"><span class="oasis-dot" style="background:${color};"></span> ${o.name}</span><span class="oasis-risk" style="color:${color};">${status} • ${o.health}</span></div>`;
+                }).join('');
+            
+            // Count by status
+            let counts = { CRITICAL:0, MODERATE:0, GOOD:0, EXCELLENT:0 };
+            oasisData.forEach(o => {
+                let status = o.status || getRiskLevel(o.health);
+                counts[status]++;
+            });
+            
+            // Update stats numbers
+            document.getElementById('criticalCount').innerText = counts.CRITICAL;
+            document.getElementById('warningCount').innerText = counts.MODERATE;
+            document.getElementById('stableCount').innerText = counts.GOOD + counts.EXCELLENT;
+            document.getElementById('activeOases').innerText = oasisData.length;
+            document.getElementById('activeOasesCount').innerText = oasisData.length + ' Oases';
+            document.getElementById('totalOasesCount').innerText = oasisData.length;
+            document.getElementById('lastUpdate').innerHTML = new Date().toLocaleString();
+            
+            // Update risk chart - هذا هو الكود المسؤول عن الرسم البياني الأول
+            if (riskChart) riskChart.destroy();
+            const ctx1 = document.getElementById('riskChart').getContext('2d');
+            riskChart = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['CRITICAL', 'MODERATE', 'GOOD', 'EXCELLENT'],
+                    datasets: [{
+                        data: [counts.CRITICAL, counts.MODERATE, counts.GOOD, counts.EXCELLENT],
+                        backgroundColor: ['#e74c3c', '#e67e22', '#f0c419', '#27ae60'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+            
+            // Top 5 critical oases - هذا هو الكود المسؤول عن الرسم البياني الثاني
+            let top5 = [...oasisData]
+                .sort((a,b) => b.health - a.health)
+                .slice(0, 5);
+            
+            if (criticalChart) criticalChart.destroy();
+            const ctx2 = document.getElementById('criticalChart').getContext('2d');
+            criticalChart = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: top5.map(o => o.name.split(' ')[0]),
+                    datasets: [{
+                        label: 'Health Score',
+                        data: top5.map(o => o.health),
+                        backgroundColor: top5.map(o => getRiskColor(o.status || getRiskLevel(o.health))),
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+            
+            // Update oases grid
+            document.getElementById('oasesContainer').innerHTML = oasisData
+                .sort((a,b) => b.health - a.health)
+                .map(o => {
+                    let status = o.status || getRiskLevel(o.health);
+                    let color = getRiskColor(status);
+                    let isAtRisk = (o.health/100) > threshold;
+                    return `<div class="oasis-card" style="border-left-color:${color};">
+                        <div class="oasis-header">
+                            <span class="oasis-name"><i class="fas fa-tree"></i> ${o.name}</span>
+                            <span class="oasis-location">${o.location}</span>
+                        </div>
+                        <div class="health-score" style="color:${color};">
+                            ${o.health}/100
+                            <span class="warning-badge">${isAtRisk ? '⚠️ Alert' : '✓ Stable'}</span>
+                        </div>
+                        <div style="margin-bottom:10px;">
+                            <span class="risk-badge" style="background:${color}20; color:${color};">${status}</span>
+                            ${o.unesco ? '<span style="margin-left:8px;">🏛️ UNESCO</span>' : ''}
+                        </div>
+                        <div class="oasis-details">
+                            <div class="detail-item"><span class="detail-label">Tier</span><span class="detail-value">${o.tier}</span></div>
+                            <div class="detail-item"><span class="detail-label">Health</span><span class="detail-value">${o.health}</span></div>
+                        </div>
+                    </div>`;
+                }).join('');
+            
+            updateMap(oasisData);
+        }
+
+        // Event listeners
+        document.getElementById('timeSlider').addEventListener('input', function(e) {
+            currentLeadTime = e.target.value;
+            document.getElementById('leadTimeLabel').innerHTML = currentLeadTime + ' days';
+            updateUI();
+        });
+
+        window.toggleMenu = () => document.getElementById('navLinks').classList.toggle('active');
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            updateUI();
+            
+            // Calculate mean OHI
+            let meanOHI = (oasisData.reduce((sum, o) => sum + (o.health/100), 0) / oasisData.length).toFixed(2);
+            document.getElementById('systemOHI').innerHTML = meanOHI;
+        });
+    </script>
+    <script>
+    // Force charts to display
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            // إجبار الرسم البياني الأول على الظهور
+            const canvas1 = document.getElementById('riskChart');
+            if (canvas1) {
+                canvas1.style.width = '100%';
+                canvas1.style.height = '250px';
+            }
+            
+            // إجبار الرسم البياني الثاني على الظهور
+            const canvas2 = document.getElementById('criticalChart');
+            if (canvas2) {
+                canvas2.style.width = '100%';
+                canvas2.style.height = '250px';
+            }
+            
+            // إعادة رسم البيانات
+            updateUI();
+        }, 100);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+============================================================
+PALMA WEEKLY
+============================================================
+
+Site: draa_valley
+Date: Unknown
+Generated: 2026-02-19T15:56:49.749831
+
+SUMMARY:
+  mean_ohi: 0.622
+  min_ohi: 0.397
+  max_ohi: 0.777
+  trend: improving
+  status: CRITICAL
+
+PARAMETER MEANS:
+  ARVC: 0.963
+  PTSI: 0.755
+  SSSP: 0.657
+  CMBF: 0.885
+  SVRI: 0.525
+  WEPR: 0.856
+  BST: 0.798
+
+RECOMMENDATIONS:
+  • Review weekly trends
+  • Schedule maintenance if needed
+  • Prepare monthly summary
+
+============================================================

@@ -1,0 +1,36 @@
+{
+  "report_type": "daily",
+  "site": "tafilalet",
+  "date": "2026-02-19",
+  "generated_at": "2026-02-19T16:28:28.110895",
+  "summary": {
+    "ohi_value": 0.24,
+    "status": "EXCELLENT",
+    "lead_time_days": 54.1
+  },
+  "parameters": {
+    "ARVC": 0.355,
+    "PTSI": 0.498,
+    "SSSP": 0.689,
+    "CMBF": 0.976,
+    "SVRI": 0.768,
+    "WEPR": 0.835,
+    "BST": 0.939
+  },
+  "alerts": {
+    "active": 2,
+    "critical": 0,
+    "moderate": 1
+  },
+  "weather": {
+    "temperature_c": 30.8,
+    "humidity_pct": 56.6,
+    "wind_speed_ms": 1.4,
+    "precipitation_mm": 0.4
+  },
+  "recommendations": [
+    "Continue standard monitoring",
+    "Check irrigation schedules",
+    "Review parameter trends"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "report_type": "weekly",
+  "site": "tafilalet",
+  "week_start": "2026-02-10",
+  "week_end": "2026-02-16",
+  "generated_at": "2026-02-19T15:56:50.406332",
+  "summary": {
+    "mean_ohi": 0.467,
+    "min_ohi": 0.303,
+    "max_ohi": 0.68,
+    "trend": "stable",
+    "status": "MODERATE"
+  },
+  "daily_ohi": {
+    "day_1": 0.553,
+    "day_2": 0.392,
+    "day_3": 0.51,
+    "day_4": 0.521,
+    "day_5": 0.68,
+    "day_6": 0.309,
+    "day_7": 0.303
+  },
+  "parameter_means": {
+    "ARVC": 0.825,
+    "PTSI": 0.682,
+    "SSSP": 0.351,
+    "CMBF": 0.203,
+    "SVRI": 0.725,
+    "WEPR": 0.208,
+    "BST": 0.517
+  },
+  "alerts_this_week": 3,
+  "critical_events": 1,
+  "recommendations": [
+    "Review weekly trends",
+    "Schedule maintenance if needed",
+    "Prepare monthly summary"
+  ],
+  "timestamp": "2026-02-19T15:56:50.406750"
+}

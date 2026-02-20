@@ -1,0 +1,39 @@
+============================================================
+PALMA DAILY
+============================================================
+
+Site: al_ahsa
+Date: 2026-02-19
+Generated: 2026-02-19T16:28:27.784759
+
+SUMMARY:
+  ohi_value: 0.391
+  status: CRITICAL
+  lead_time_days: 63.0
+
+PARAMETERS:
+  ARVC: 0.122
+  PTSI: 0.52
+  SSSP: 0.584
+  CMBF: 0.26
+  SVRI: 0.667
+  WEPR: 0.607
+  BST: 0.788
+
+WEATHER:
+  temperature_c: 39.3
+  humidity_pct: 30.3
+  wind_speed_ms: 3.3
+  precipitation_mm: 0.6
+
+ALERTS:
+  active: 0
+  critical: 1
+  moderate: 0
+
+RECOMMENDATIONS:
+  • Continue standard monitoring
+  • Check irrigation schedules
+  • Review parameter trends
+
+============================================================

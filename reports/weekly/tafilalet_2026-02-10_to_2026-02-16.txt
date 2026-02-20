@@ -1,0 +1,30 @@
+============================================================
+PALMA WEEKLY
+============================================================
+
+Site: tafilalet
+Date: Unknown
+Generated: 2026-02-19T15:56:50.406332
+
+SUMMARY:
+  mean_ohi: 0.467
+  min_ohi: 0.303
+  max_ohi: 0.68
+  trend: stable
+  status: MODERATE
+
+PARAMETER MEANS:
+  ARVC: 0.825
+  PTSI: 0.682
+  SSSP: 0.351
+  CMBF: 0.203
+  SVRI: 0.725
+  WEPR: 0.208
+  BST: 0.517
+
+RECOMMENDATIONS:
+  • Review weekly trends
+  • Schedule maintenance if needed
+  • Prepare monthly summary
+
+============================================================

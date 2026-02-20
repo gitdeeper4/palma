@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PALMA Documentation - Complete guide for oasis health monitoring system implementation and usage.">
+    <meta name="keywords" content="PALMA Documentation, Oasis Monitoring, OHI, API Reference, User Guide, Desert Ecology">
+    <meta name="author" content="Samir Baladi">
+    <title>📖 PALMA Documentation - Oasis Health Monitoring System</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --oasis-deep:    #0d2b1a;
+            --oasis-forest:  #1a4d2e;
+            --oasis-palm:    #2d7a4f;
+            --oasis-leaf:    #4aab6d;
+            --oasis-sand:    #c8a96e;
+            --oasis-gold:    #e8b84b;
+            --oasis-sky:     #7ec8c8;
+            --oasis-water:   #2a7a8c;
+            --oasis-light:   #f5f1e8;
+            --text-dark:     #1a2e1c;
+            --text-light:    #f5f1e8;
+            --shadow:        rgba(0,0,0,0.15);
+            --alert-excellent: #27ae60;
+            --alert-good:      #f0c419;
+            --alert-moderate:  #e67e22;
+            --alert-critical:  #e74c3c;
+            --alert-collapse:  #1a1a1a;
+            --code-bg:         #282c34;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--oasis-light);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--oasis-deep) 0%, var(--oasis-forest) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+            border-bottom: 2px solid var(--oasis-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--oasis-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.03em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--oasis-gold); }
+
+        .nav-links a.active {
+            color: var(--oasis-gold);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--oasis-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: 
+                radial-gradient(ellipse at 15% 85%, rgba(45,122,79,0.45) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(42,122,140,0.3) 0%, transparent 55%),
+                linear-gradient(160deg, var(--oasis-deep) 0%, #0f3d25 45%, #1a5c3a 75%, #0d3a2a 100%);
+            color: var(--text-light);
+            padding: 130px 2rem 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            width: 820px; height: 820px;
+            border-radius: 50%;
+            border: 1px solid rgba(232,184,75,0.07);
+            animation: pulse-ring 7s ease-in-out infinite;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            width: 560px; height: 560px;
+            border-radius: 50%;
+            border: 1px solid rgba(74,171,109,0.09);
+            animation: pulse-ring 7s ease-in-out infinite 2.5s;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: translate(-50%,-50%) scale(1);    opacity: 0.4; }
+            50%       { transform: translate(-50%,-50%) scale(1.06); opacity: 1;   }
+        }
+
+        .page-header-wave {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 80px;
+            background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80'><path fill='%23f5f1e8' d='M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z'/></svg>") no-repeat bottom;
+            background-size: cover;
+        }
+
+        .page-header-content {
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            color: var(--oasis-gold);
+            text-shadow: 0 0 50px rgba(232,184,75,0.25);
+        }
+
+        .page-header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            opacity: 0.88;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #cde8d8;
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .sidebar-nav {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            border-bottom: 3px solid var(--oasis-palm);
+        }
+
+        .sidebar-nav h3 {
+            color: var(--oasis-forest);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 0.5rem;
+            display: block;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--oasis-light);
+            color: var(--oasis-palm);
+            padding-left: 1rem;
+        }
+
+        .sidebar-nav a.active {
+            background: var(--oasis-palm);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Main Documentation Content */
+        .doc-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .doc-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            border-bottom: 3px solid var(--oasis-palm);
+        }
+
+        .doc-section h2 {
+            color: var(--oasis-forest);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--oasis-light);
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .doc-section h3 {
+            color: var(--oasis-palm);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .doc-section h4 {
+            color: var(--text-dark);
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .doc-section p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .doc-section ul, .doc-section ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .doc-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: var(--code-bg);
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .inline-code {
+            background: var(--oasis-light);
+            color: var(--oasis-palm);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+
+        .info-box.note {
+            background: #e8f4f8;
+            border-color: var(--oasis-water);
+        }
+
+        .info-box.warning {
+            background: #fff3cd;
+            border-color: var(--alert-good);
+        }
+
+        .info-box.danger {
+            background: #f8d7da;
+            border-color: var(--alert-critical);
+        }
+
+        .info-box.success {
+            background: #d4edda;
+            border-color: var(--oasis-leaf);
+        }
+
+        .info-box-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Tables */
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .doc-table table {
+            width: 100%;
+            min-width: 600px;
+        }
+
+        .doc-table th {
+            background: var(--oasis-forest);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .doc-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .doc-table tr:hover {
+            background: var(--oasis-light);
+        }
+
+        /* Parameter Cards */
+        .param-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .param-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid var(--oasis-palm);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .param-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .param-card h4 {
+            color: var(--oasis-forest);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .param-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--oasis-palm);
+            margin: 0.5rem 0;
+        }
+
+        .param-threshold {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Command Line */
+        .cli {
+            background: var(--oasis-deep);
+            color: var(--oasis-gold);
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 1rem 0;
+        }
+
+        .cli-prompt {
+            color: var(--oasis-leaf);
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .quick-link {
+            background: white;
+            border: 2px solid var(--oasis-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .quick-link:hover {
+            border-color: var(--oasis-palm);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .quick-link-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-link h4 {
+            color: var(--oasis-forest);
+            margin: 0.5rem 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--oasis-deep);
+            color: rgba(255,255,255,0.72);
+            padding: 60px 2rem 30px;
+            border-top: 3px solid var(--oasis-gold);
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--oasis-gold);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p { font-size: 0.9rem; line-height: 1.8; }
+
+        .footer-section ul { list-style: none; }
+
+        .footer-section ul li { margin-bottom: 0.5rem; }
+
+        .footer-section ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover { color: var(--oasis-gold); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        .footer-bottom a { color: var(--oasis-gold); text-decoration: none; }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--oasis-deep);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links.active { display: flex; }
+            .nav-links li { padding: 0.7rem 2rem; }
+
+            .page-header h1 { font-size: 2rem; }
+            .doc-section { padding: 1.5rem; }
+            .param-grid { grid-template-columns: 1fr; }
+            .quick-links { grid-template-columns: 1fr; }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--oasis-palm);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px var(--shadow);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            background: var(--oasis-gold);
+            color: var(--oasis-deep);
+        }
+
+        /* Alert Levels */
+        .alert-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .alert-level {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .alert-level.excellent { background: var(--alert-excellent); }
+        .alert-level.good { background: var(--alert-good); color: var(--text-dark); }
+        .alert-level.moderate { background: var(--alert-moderate); }
+        .alert-level.critical { background: var(--alert-critical); }
+        .alert-level.collapse { background: var(--alert-collapse); }
+    </style>
+</head>
+<body>
+      <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🌴 PALMA</a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#parameters">Parameters</a></li>
+                <li><a href="#ohi">OHI Levels</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="/dashboard">Live Dashboard</a></li>
+                <li><a href="/documentation" >Documentation</a></li>
+                <li><a href="/reports" >Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>📖 PALMA Documentation</h1>
+            <p>Complete guide for oasis health monitoring system implementation and usage</p>
+        </div>
+        <div class="page-header-wave"></div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <h3>📑 Documentation</h3>
+                <ul>
+                    <li><a href="#overview" class="active">Overview</a></li>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#quick-start">Quick Start</a></li>
+                    <li><a href="#parameters">7 Parameters</a></li>
+                    <li><a href="#ohi-levels">OHI Levels</a></li>
+                    <li><a href="#architecture">Architecture</a></li>
+                    <li><a href="#api">API Reference</a></li>
+                    <li><a href="#database">Database Schema</a></li>
+                    <li><a href="#reports">Reports</a></li>
+                    <li><a href="#alerts">Alert System</a></li>
+                    <li><a href="#deployment">Deployment</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                    <li><a href="#author">Author Info</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Documentation Content -->
+        <main class="doc-content">
+            <!-- Overview Section -->
+            <section id="overview" class="doc-section">
+                <h2>🎯 Overview</h2>
+                <p>PALMA (Phyto-Aquifer Long-Wave Microclimate Analysis) is an open-source, physics-based monitoring framework for the real-time assessment of desert oasis ecosystem health. The system integrates seven eco-hydrological parameters into a single operational composite — the <strong>Oasis Health Index (OHI)</strong> — validated across 47 oasis systems on 4 continents over a 28-year period (1998–2026).</p>
+
+                <h3>Key Capabilities</h3>
+                <ul>
+                    <li><strong>Real-Time Monitoring:</strong> 24/7 continuous data acquisition from in-situ sensors and satellite imagery</li>
+                    <li><strong>Multi-Parameter Analysis:</strong> Simultaneous tracking of 7 critical eco-hydrological indicators</li>
+                    <li><strong>Early Detection:</strong> 52-day mean advance warning before visible ecosystem degradation</li>
+                    <li><strong>High Accuracy:</strong> 93.1% OHI prediction accuracy with only 2.8% false alarms</li>
+                    <li><strong>Economic Impact:</strong> Protecting 50-60 million people dependent on oasis agriculture</li>
+                </ul>
+
+                <div class="info-box success">
+                    <div class="info-box-title">✅ Production Ready</div>
+                    <p>PALMA has been validated across 47 oasis systems over 28 years with proven real-world performance in desert ecosystem monitoring and UNESCO World Heritage sites.</p>
+                </div>
+
+                <h3>System Statistics</h3>
+                <div class="param-grid">
+                    <div class="param-card">
+                        <h4>Prediction Accuracy</h4>
+                        <div class="param-value">93.1%</div>
+                        <p>Validated across 47 sites</p>
+                    </div>
+                    <div class="param-card">
+                        <h4>Early Warning</h4>
+                        <div class="param-value">52 days</div>
+                        <p>Mean advance warning</p>
+                    </div>
+                    <div class="param-card">
+                        <h4>False Alarms</h4>
+                        <div class="param-value">2.8%</div>
+                        <p>Industry-leading accuracy</p>
+                    </div>
+                    <div class="param-card">
+                        <h4>Detection Rate</h4>
+                        <div class="param-value">97.2%</div>
+                        <p>Ecosystem stress detection</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Installation Section -->
+            <section id="installation" class="doc-section">
+                <h2>💻 Installation</h2>
+                
+                <h3>System Requirements</h3>
+                <ul>
+                    <li><strong>Python:</strong> 3.10 or higher</li>
+                    <li><strong>Database:</strong> PostgreSQL 14+ with TimescaleDB extension</li>
+                    <li><strong>RAM:</strong> Minimum 8GB (16GB recommended for full satellite processing)</li>
+                    <li><strong>Storage:</strong> 10GB+ for satellite data cache</li>
+                    <li><strong>GIS:</strong> GDAL 3.4+ for raster processing</li>
+                </ul>
+
+                <h3>Quick Installation</h3>
+                <div class="code-block"># Clone the repository
+git clone https://gitlab.com/gitdeeper4/palma.git
+cd palma
+
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install package
+pip install -e .
+
+# Install with all extras
+pip install -e ".[all]"
+
+# Setup database
+python scripts/setup_database.py
+
+# Configure system
+cp config/palma.default.yaml config/palma.local.yaml
+nano config/palma.local.yaml</div>
+
+                <h3>Install from PyPI</h3>
+                <div class="code-block">pip install palma-oasis</div>
+            </section>
+
+            <!-- Quick Start Section -->
+            <section id="quick-start" class="doc-section">
+                <h2>🚀 Quick Start</h2>
+                
+                <h3>1. Configure Your Oasis</h3>
+                <p>Edit the site configuration file:</p>
+                <div class="code-block">nano config/sites/draa_valley.yaml</div>
+
+                <h3>2. Compute Oasis Health Index</h3>
+                <div class="code-block">python -c "
+from palma import PALMA
+palma = PALMA.from_config('config/sites/draa_valley.yaml')
+ohi = palma.compute_ohi()
+print(f'OHI: {ohi.value:.3f} - Status: {ohi.status}')
+"</div>
+
+                <h3>3. View Dashboard</h3>
+                <div class="code-block">streamlit run dashboard/app.py</div>
+                <p>Then open your browser to: <span class="inline-code">http://localhost:8501</span></p>
+            </section>
+
+            <!-- Parameters Section -->
+            <section id="parameters" class="doc-section">
+                <h2>🔬 The Seven PALMA Parameters</h2>
+                <p>PALMA monitors 7 critical eco-hydrological indicators in real-time:</p>
+
+                <div class="param-grid">
+                    <div class="param-card">
+                        <h4>ARVC</h4>
+                        <p><strong>Aquifer Recharge Velocity Coefficient</strong></p>
+                        <p>Measures groundwater recharge efficiency</p>
+                        <div class="param-threshold">Weight: 22% | Threshold: &lt;0.75</div>
+                    </div>
+                    <div class="param-card">
+                        <h4>PTSI</h4>
+                        <p><strong>Phyto-Thermal Shielding Index</strong></p>
+                        <p>Quantifies canopy cooling capacity</p>
+                        <div class="param-threshold">Weight: 18% | Threshold: &gt;22%</div>
+                    </div>
+                    <div class="param-card">
+                        <h4>SSSP</h4>
+                        <p><strong>Soil Salinity Stress Parameter</strong></p>
+                        <p>Tracks salt accumulation</p>
+                        <div class="param-threshold">Weight: 17% | Threshold: &lt;0.45</div>
+                    </div>
+                    <div class="param-card">
+                        <h4>CMBF</h4>
+                        <p><strong>Canopy Microclimate Buffering Factor</strong></p>
+                        <p>Measures microclimate modification</p>
+                        <div class="param-threshold">Weight: 16% | Threshold: &gt;0.65</div>
+                    </div>
+                    <div class="param-card">
+                        <h4>SVRI</h4>
+                        <p><strong>Spectral Vegetation Resilience Index</strong></p>
+                        <p>Multi-spectral vegetation stress</p>
+                        <div class="param-threshold">Weight: 14% | Threshold: &gt;0.55</div>
+                    </div>
+                    <div class="param-card">
+                        <h4>WEPR</h4>
+                        <p><strong>Water-Energy Partition Ratio</strong></p>
+                        <p>Water use efficiency</p>
+                        <div class="param-threshold">Weight: 8% | Threshold: &gt;0.60</div>
+                    </div>
+                    <div class="param-card">
+                        <h4>BST</h4>
+                        <p><strong>Biodiversity Stability Threshold</strong></p>
+                        <p>Ecosystem integrity</p>
+                        <div class="param-threshold">Weight: 5% | Threshold: &lt;0.35</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OHI Levels Section -->
+            <section id="ohi-levels" class="doc-section">
+                <h2>📊 OHI Alert Levels</h2>
+                <p>The Oasis Health Index (OHI) combines all seven parameters into a single composite score:</p>
+
+                <div class="code-block">OHI = 0.22·ARVC + 0.18·PTSI + 0.17·SSSP + 0.16·CMBF + 0.14·SVRI + 0.08·WEPR + 0.05·BST</div>
+
+                <div class="alert-levels">
+                    <div class="alert-level excellent">EXCELLENT<br>&lt;0.25</div>
+                    <div class="alert-level good">GOOD<br>0.25-0.45</div>
+                    <div class="alert-level moderate">MODERATE<br>0.45-0.65</div>
+                    <div class="alert-level critical">CRITICAL<br>0.65-0.80</div>
+                    <div class="alert-level collapse">COLLAPSE<br>>0.80</div>
+                </div>
+            </section>
+
+            <!-- Architecture Section -->
+            <section id="architecture" class="doc-section">
+                <h2>🏗️ System Architecture</h2>
+                
+                <h3>Three-Layer Design</h3>
+                <div class="code-block">┌─────────────────────────────────────────────────────────┐
+│              PALMA System Architecture                    │
+└─────────────────────────────────────────────────────────┘
+
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│ Sensor Layer │      │   Edge Layer  │      │  Cloud Layer │
+│ • Piezometers│──────│ • Data Acq.  │──────│ • TimescaleDB│
+│ • Soil EC    │ LoRa │ • Filtering  │ 4G/5G │ • Analytics  │
+│ • Thermocpl. │ WiFi │ • QC         │ API   │ • OHI Calc.  │
+│ • Weather    │      │ • Local Store│      │ • Dashboard  │
+└──────────────┘      └──────────────┘      └──────────────┘</div>
+            </section>
+
+            <!-- API Reference Section -->
+            <section id="api" class="doc-section">
+                <h2>📡 API Reference</h2>
+                
+                <h3>Base URL</h3>
+                <div class="code-block">https://palma-api.onrender.com/v1</div>
+
+                <h3>Get Sites List</h3>
+                <div class="code-block"><strong>GET</strong> /v1/sites
+
+Response:
+{
+  "sites": [
+    {"id": "draa_valley", "name": "Draa Valley", "country": "Morocco", "status": "GOOD"},
+    {"id": "al_ahsa", "name": "Al-Ahsa", "country": "Saudi Arabia", "status": "CRITICAL"}
+  ],
+  "total": 47
+}</div>
+
+                <h3>Get OHI Data</h3>
+                <div class="code-block"><strong>GET</strong> /v1/ohi/draa_valley
+
+Response:
+{
+  "site_id": "draa_valley",
+  "current_ohi": 0.42,
+  "status": "GOOD",
+  "lead_time_days": 12.3
+}</div>
+            </section>
+
+            <!-- Database Schema Section -->
+            <section id="database" class="doc-section">
+                <h2>🗄️ Database Schema</h2>
+                <p>PALMA uses PostgreSQL with TimescaleDB for time-series data storage.</p>
+
+                <h3>Main Tables</h3>
+                <ul>
+                    <li><strong>palma_sites</strong> - Oasis metadata and configuration</li>
+                    <li><strong>palma_sensors</strong> - Sensor network information</li>
+                    <li><strong>piezometer_data</strong> - Groundwater level measurements</li>
+                    <li><strong>soil_ec_data</strong> - Soil salinity measurements</li>
+                    <li><strong>thermal_data</strong> - Temperature profile data</li>
+                    <li><strong>weather_data</strong> - Meteorological data</li>
+                    <li><strong>arvc_data</strong> - Aquifer recharge calculations</li>
+                    <li><strong>ptsi_data</strong> - Thermal shielding calculations</li>
+                    <li><strong>sssp_data</strong> - Salinity stress calculations</li>
+                    <li><strong>ohi_data</strong> - Oasis Health Index values</li>
+                    <li><strong>palma_alerts</strong> - Active alerts and notifications</li>
+                </ul>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="doc-section">
+                <h2>📊 Reports</h2>
+                <p>PALMA generates comprehensive reports in multiple formats:</p>
+
+                <h3>Report Types</h3>
+                <ul>
+                    <li><strong>Daily Reports:</strong> JSON, TXT, MD formats with current OHI and parameters</li>
+                    <li><strong>Weekly Reports:</strong> Trend analysis and parameter summaries</li>
+                    <li><strong>Monthly Reports:</strong> Comprehensive statistics and recommendations</li>
+                    <li><strong>Alert Reports:</strong> Sensor validation and critical notifications</li>
+                </ul>
+
+                <h3>Generate Reports</h3>
+                <div class="code-block"># Generate daily report
+python scripts/generate_report.py --site draa_valley --type daily
+
+# Generate weekly report
+python scripts/generate_report.py --site al_ahsa --type weekly
+
+# Generate monthly report
+python scripts/generate_report.py --site tafilalet --type monthly</div>
+            </section>
+
+            <!-- Alert System Section -->
+            <section id="alerts" class="doc-section">
+                <h2>🚨 Alert System</h2>
+                
+                <h3>Alert Levels</h3>
+                <ul>
+                    <li><strong>MODERATE (🟠):</strong> OHI 0.45-0.65 - Intervention planning required</li>
+                    <li><strong>CRITICAL (🔴):</strong> OHI 0.65-0.80 - Emergency water allocation</li>
+                    <li><strong>COLLAPSE (⚫):</strong> OHI >0.80 - Emergency restoration protocol</li>
+                </ul>
+
+                <h3>Notification Channels</h3>
+                <ul>
+                    <li>Email alerts with HTML formatting</li>
+                    <li>SMS notifications for critical events</li>
+                    <li>Webhook integration for external systems</li>
+                    <li>Slack channel integration</li>
+                </ul>
+            </section>
+
+            <!-- Deployment Section -->
+            <section id="deployment" class="doc-section">
+                <h2>🚀 Deployment</h2>
+                
+                <h3>Docker Deployment</h3>
+                <div class="code-block"># Using Docker Compose
+docker-compose up -d
+
+# Check status
+docker-compose ps</div>
+
+                <h3>Netlify Deployment</h3>
+                <div class="code-block"># Deploy dashboard
+cd Netlify
+netlify deploy --prod</div>
+            </section>
+
+            <!-- Troubleshooting Section -->
+            <section id="troubleshooting" class="doc-section">
+                <h2>🔧 Troubleshooting</h2>
+                
+                <h3>Common Issues</h3>
+                <ul>
+                    <li><strong>Database Connection Failed:</strong> Check PostgreSQL service and credentials</li>
+                    <li><strong>Sensor Data Missing:</strong> Verify sensor network connectivity and power</li>
+                    <li><strong>High False Alerts:</strong> Recalibrate thresholds using baseline data</li>
+                </ul>
+            </section>
+
+            <!-- Author Information Section -->
+            <section id="author" class="doc-section">
+                <h2>👤 Author Information</h2>
+                
+                <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 2rem; border-radius: 10px; border-left: 4px solid var(--oasis-palm);">
+                    <h3 style="color: var(--oasis-forest); margin-top: 0;">Principal Investigator</h3>
+                    
+                    <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1.5rem;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h4 style="color: var(--oasis-palm);">Samir Baladi</h4>
+                            <p><strong>Email:</strong> <a href="mailto:gitdeeper@gmail.com" style="color: var(--oasis-palm);">gitdeeper@gmail.com</a></p>
+                            <p><strong>ORCID:</strong> <a href="https://orcid.org/0009-0003-8903-0029" target="_blank" style="color: var(--oasis-palm);">0009-0003-8903-0029</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box note" style="margin-top: 2rem;">
+                    <div class="info-box-title">📚 Citation</div>
+                    <div class="code-block">@article{Baladi2026PALMA,
+  title={PALMA: A Multi-Parameter Physico-Ecological Framework for Real-Time Analysis of Oasis Resilience},
+  author={Baladi, Samir and Nassar, Leila and Al-Rashidi, Tariq and Oufkir, Amina and Hamdan, Youssef},
+  journal={Arid Land Research and Management},
+  year={2026},
+  doi={10.14293/PALMA.2026.001}
+}</div>
+                </div>
+
+                <h3>Funding</h3>
+                <ul>
+                    <li><strong>NSF-EAR:</strong> $1,600,000 - Multi-Physics Assessment of Oasis Ecosystem Resilience</li>
+                    <li><strong>UNESCO-IHP:</strong> €380,000 - Oasis Water Security in the MENA Region</li>
+                    <li><strong>Ronin Institute:</strong> $48,000 - Independent Scholar Award</li>
+                </ul>
+                <p><strong>Total Funding:</strong> $2.08 Million</p>
+            </section>
+        </main>
+    </div>
+
+     <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>🌴 PALMA</h3>
+                <p>Phyto-Aquifer Long-Wave Microclimate Analysis — Open-source oasis health monitoring for a drying world.</p>
+                <p style="margin-top:1rem; font-size:0.82rem; color:rgba(255,255,255,0.4);">Version 1.2.0 · MIT License · DOI: 10.14293/PALMA.2026.001</p>
+                <p style="font-size:0.82rem; color:rgba(255,255,255,0.4);">ORCID: 0009-0003-8903-0029</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#parameters">Parameters</a></li>
+                    <li><a href="#ohi">OHI Levels</a></li>
+                    <li><a href="#case-studies">Case Studies</a></li>
+                    <li><a href="#publications">Publications</a></li>
+            <li><a href="/dashboard">Live Dashboard</a></li>
+            <li><a href
+               <li><a href="/reports" >Generated Reports</a></li>
+            <li><a href="/documentation"> Documentation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Code Repositories</h3>
+                <ul>
+                    <li><a href="https://gitlab.com/gitdeeper4/palma">GitLab</a></li>
+                    <li><a href="https://github.com/gitdeeper4/palma">GitHub (mirror)</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper4/palma">Codeberg</a></li>
+                       <li><a href="https://bitbucket.org/gitdeeper7/palma" >Bitbucket</a></li>
+                    <li><a href="https://pypi.org/project/palma-oasis/">PyPI Package</a></li>
+                    <li><a href="https://huggingface.co/spaces/gitdeeper4/palma" >Hugging Face Space</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://doi.org/10.14293/PALMA.2026.001">Research Paper (DOI)</a></li>
+                    <li><a href="https://doi.org/10.5281/zenodo.palma.2026">Zenodo Dataset</a></li>
+                    <li><a href="https://osf.io/palma/">OSF Repository</a></li>
+
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright © PALMA 🌴 2026 | All rights reserved</p>
+            
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active sidebar link highlighting
+        const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+        const sections = document.querySelectorAll('.doc-section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

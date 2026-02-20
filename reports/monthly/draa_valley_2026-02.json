@@ -1,0 +1,32 @@
+{
+  "report_type": "monthly",
+  "site": "draa_valley",
+  "month": "2026-02",
+  "generated_at": "2026-02-19T15:56:50.796399",
+  "summary": {
+    "mean_ohi": 0.362,
+    "ohi_trend": -0.091,
+    "status": "EXCELLENT",
+    "days_in_month": 30
+  },
+  "parameter_trends": {
+    "ARVC": -0.004,
+    "PTSI": -0.047,
+    "SSSP": 0.007,
+    "CMBF": -0.02,
+    "SVRI": -0.037,
+    "WEPR": 0.03,
+    "BST": -0.009
+  },
+  "alerts_summary": {
+    "total_alerts": 8,
+    "critical_alerts": 1,
+    "moderate_alerts": 2
+  },
+  "recommendations": [
+    "Continue current management practices",
+    "Monitor salinity trends",
+    "Prepare for seasonal changes"
+  ],
+  "timestamp": "2026-02-19T15:56:50.827109"
+}

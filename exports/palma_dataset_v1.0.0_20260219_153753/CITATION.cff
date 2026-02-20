@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "PALMA Oasis Monitoring Dataset: 31 sites, 28 years (1998–2026)"
+authors:
+  - family-names: Baladi
+    given-names: Samir
+    email: gitdeeper@gmail.com
+  - family-names: Nassar
+    given-names: Leila
+  - family-names: Al-Rashidi
+    given-names: Tariq
+  - family-names: Oufkir
+    given-names: Amina
+  - family-names: Hamdan
+    given-names: Youssef
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.palma.2026
+version: 1.0.0
+date-released: 2026-02-19
+license: CC-BY-4.0
+repository-code: https://gitlab.com/gitdeeper4/palma

@@ -1,0 +1,40 @@
+{
+  "report_type": "weekly",
+  "site": "draa_valley",
+  "week_start": "2026-02-10",
+  "week_end": "2026-02-16",
+  "generated_at": "2026-02-19T15:56:49.749831",
+  "summary": {
+    "mean_ohi": 0.622,
+    "min_ohi": 0.397,
+    "max_ohi": 0.777,
+    "trend": "improving",
+    "status": "CRITICAL"
+  },
+  "daily_ohi": {
+    "day_1": 0.777,
+    "day_2": 0.718,
+    "day_3": 0.756,
+    "day_4": 0.446,
+    "day_5": 0.674,
+    "day_6": 0.397,
+    "day_7": 0.584
+  },
+  "parameter_means": {
+    "ARVC": 0.963,
+    "PTSI": 0.755,
+    "SSSP": 0.657,
+    "CMBF": 0.885,
+    "SVRI": 0.525,
+    "WEPR": 0.856,
+    "BST": 0.798
+  },
+  "alerts_this_week": 0,
+  "critical_events": 0,
+  "recommendations": [
+    "Review weekly trends",
+    "Schedule maintenance if needed",
+    "Prepare monthly summary"
+  ],
+  "timestamp": "2026-02-19T15:56:49.750312"
+}
